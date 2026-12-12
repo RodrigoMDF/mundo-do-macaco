@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>O Espetacular Mundo do Macaco | Pizzaria Temática & Espetáculos • São Gonçalo</title>
+  <title>O Espetacular Mundo do Macaco | Pizzaria Temática • São Gonçalo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,10 +18,10 @@
           },
           colors: {
             jungle: {
-              950: '#04120C',
-              900: '#092217',
-              800: '#103827',
-              700: '#174F37',
+              950: '#04100A',
+              900: '#092015',
+              800: '#103523',
+              700: '#174B32',
               500: '#228B57',
             },
             gold: {
@@ -34,12 +33,11 @@
           },
           animation: {
             'float': 'float 4s ease-in-out infinite',
-            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
           },
           keyframes: {
             float: {
               '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-8px)' },
+              '50%': { transform: 'translateY(-6px)' },
             }
           }
         }
@@ -47,226 +45,233 @@
     }
   </script>
   <style>
+    .glass-hub {
+      background: linear-gradient(160deg, rgba(22, 54, 36, 0.78) 0%, rgba(7, 22, 14, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
     .glass-card {
-      background: linear-gradient(145deg, rgba(16, 56, 39, 0.65) 0%, rgba(9, 34, 23, 0.85) 100%);
+      background: linear-gradient(145deg, rgba(16, 53, 35, 0.62) 0%, rgba(9, 32, 21, 0.88) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
+    .app-tile {
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.14) 0%, rgba(202, 138, 4, 0.08) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      transition: all 0.22s ease;
+    }
+    .app-tile:hover, .app-tile:active {
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.26) 0%, rgba(202, 138, 4, 0.16) 100%);
+      border-color: rgba(250, 204, 21, 0.75);
+      transform: translateY(-2px);
+    }
     .gold-glow {
-      box-shadow: 0 10px 35px -8px rgba(250, 204, 21, 0.35);
+      box-shadow: 0 10px 32px -8px rgba(250, 204, 21, 0.38);
     }
   </style>
 </head>
 <body class="bg-jungle-950 text-stone-100 font-sans antialiased pb-20 md:pb-0 selection:bg-gold-400 selection:text-jungle-950">
 
-  <!-- Faixa Exclusiva RD Digital -->
-  <div class="bg-gradient-to-r from-gold-500 via-gold-400 to-amber-400 text-jungle-950 text-center text-xs sm:text-sm font-bold py-2 px-4 tracking-tight">
-    ✨ Protótipo Exclusivo • Desenvolvido pela <span class="underline">RD Digital</span> para <strong>O Espetacular Mundo do Macaco</strong>
+  <!-- Barra de Demonstração RD Digital -->
+  <div class="bg-gradient-to-r from-gold-500 via-gold-400 to-amber-400 text-jungle-950 text-center text-[11px] sm:text-xs font-extrabold py-1.5 px-3 tracking-tight">
+    ✨ Prévia Exclusiva • Desenvolvida pela <span class="underline">RD Digital</span> para <strong>O Espetacular Mundo do Macaco</strong>
   </div>
 
-  <!-- Cabeçalho Glassmorphism -->
-  <header class="sticky top-0 z-40 bg-jungle-950/85 backdrop-blur-xl border-b border-jungle-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-300 to-amber-500 text-jungle-950 flex items-center justify-center text-2xl shadow-lg group-hover:scale-105 transition">
-          🦍
-        </div>
-        <div>
-          <span class="font-display font-bold text-base sm:text-xl leading-none block text-white tracking-tight">
-            Mundo do Macaco
-          </span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold-400 font-bold block mt-1">
-            Pizzaria Temática • São Gonçalo
-          </span>
-        </div>
-      </a>
+  <!-- PRIMEIRA DOBRA ESTILO APP NATIVO (Inspirada no layout Hub Mobile) -->
+  <section class="relative min-h-[92vh] flex flex-col justify-between overflow-hidden px-4 pt-6 pb-8 sm:pt-10 sm:pb-12">
+    <!-- Camadas de Luz & Profundidade da Selva -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#14492E_0%,_#06180F_58%,_#04100A_100%)] pointer-events-none"></div>
+    <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-stone-300">
-        <a href="#experiencia" class="hover:text-gold-400 transition">A Experiência</a>
-        <a href="#roteiro" class="hover:text-gold-400 transition">Roteiro da Noite</a>
-        <a href="#aniversario" class="hover:text-gold-400 transition">Aniversariantes</a>
-        <a href="#cardapio" class="hover:text-gold-400 transition">Rodízio</a>
-        <a href="#reserva" class="hover:text-gold-400 transition">Reservar</a>
-      </nav>
+    <!-- Marca D'água Gigante de Fundo -->
+    <div class="absolute inset-x-0 top-24 sm:top-28 flex flex-col items-center justify-center pointer-events-none select-none opacity-[0.06] leading-none">
+      <span class="font-display font-black text-7xl sm:text-9xl tracking-tighter uppercase text-gold-300">SELVA</span>
+      <span class="font-display font-black text-7xl sm:text-9xl tracking-tighter uppercase text-white">SHOW</span>
+    </div>
 
-      <div class="flex items-center gap-2.5">
-        <a href="#aniversario" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-gold-400/50 text-gold-300 hover:bg-gold-400/10 text-xs font-bold transition">
-          🎂 Sou Aniversariante
-        </a>
-        <a href="#reserva" class="bg-gold-400 hover:bg-gold-300 text-jungle-950 font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full gold-glow transition">
-          Reservar Mesa
-        </a>
+    <!-- Cabeçalho Central Estilo App -->
+    <div class="relative z-10 max-w-md mx-auto w-full text-center flex flex-col items-center">
+      <!-- Emblema / Logo -->
+      <div class="relative mb-4">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-jungle-800 to-jungle-950 border-2 border-gold-400/80 shadow-2xl flex flex-col items-center justify-center animate-float">
+          <span class="text-4xl sm:text-5xl">🦍</span>
+          <span class="text-[9px] font-extrabold uppercase tracking-widest text-gold-300 mt-0.5">São Gonçalo</span>
+        </div>
+        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gold-400 text-jungle-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">
+          DESDE SÃO GONÇALO • RJ
+        </span>
+      </div>
+
+      <!-- Status Dinâmico em Tempo Real -->
+      <div id="statusBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-jungle-950/90 border border-jungle-700/90 text-xs font-semibold text-stone-200 mb-3 shadow-md">
+        <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="statusTexto">Aberto hoje • Espetáculos ao vivo</span>
+      </div>
+
+      <!-- Título Principal -->
+      <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+        O Espetacular Mundo do Macaco
+      </h1>
+      <p class="text-stone-300 text-xs sm:text-sm mt-1.5 max-w-sm">
+        A maior pizzaria temática do Rio de Janeiro! Rodízio completo + Personagens vivos + Aquário gigante no teto.
+      </p>
+    </div>
+
+    <!-- CARD CENTRAL ESTILO HUB DE APLICATIVO (Grade de 6 Atalhos) -->
+    <div class="relative z-10 max-w-lg mx-auto w-full mt-6">
+      <div class="glass-hub border border-gold-400/25 rounded-3xl p-4 sm:p-6 shadow-2xl">
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+
+          <!-- Botão 1: Faça sua Reserva -->
+          <a href="#reserva" class="app-tile rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-2.5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">Faça sua reserva</span>
+          </a>
+
+          <!-- Botão 2: Aniversários VIP -->
+          <a href="#aniversario" class="app-tile rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-2.5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">Aniversários VIP</span>
+          </a>
+
+          <!-- Botão 3: Cardápio & Rodízio -->
+          <a href="#cardapio" class="app-tile rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-2.5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">Cardápio Rodízio</span>
+          </a>
+
+          <!-- Botão 4: Conheça a Casa -->
+          <a href="#experiencia" class="app-tile rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-2.5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">Conheça a Casa</span>
+          </a>
+
+          <!-- Botão 5: Como Chegar? -->
+          <a href="https://www.google.com/maps/search/?api=1&query=O+Espetacular+Mundo+do+Macaco+Sao+Goncalo" target="_blank" class="app-tile rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-2.5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">Como Chegar?</span>
+          </a>
+
+          <!-- Botão 6: Entre em Contato -->
+          <a href="https://wa.me/5521975234444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Mundo%20do%20Macaco%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" class="app-tile rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 mb-2.5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">WhatsApp Direto</span>
+          </a>
+
+        </div>
+
+        <!-- Barra Rápida Inferior dentro do Card Hub -->
+        <div class="mt-4 pt-3.5 border-t border-jungle-700/60 flex items-center justify-between text-[11px] text-stone-300">
+          <span>🌴 Espetáculos todos os dias</span>
+          <a href="#experiencia" class="text-gold-400 font-bold hover:underline">Explorar ↓</a>
+        </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
-    <!-- Luzes de fundo -->
-    <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-1/2 -left-24 w-80 h-80 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- SEÇÃO: CONHEÇA A CASA & ATRAÇÕES -->
+  <section id="experiencia" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-gold-400 text-xs font-extrabold uppercase tracking-[0.2em]">Entretenimento Gastronômico</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        Uma floresta de atrações em São Gonçalo
+      </h2>
+      <p class="text-stone-400 text-sm mt-2">
+        Cenário imersivo pensado para encantar crianças, pais e grupos de amigos desde o primeiro passo.
+      </p>
+    </div>
 
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-      <div class="lg:col-span-7 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jungle-900 border border-jungle-700 text-gold-300 text-xs font-bold tracking-wide mb-6 shadow-md">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          🌴 A MAIOR PIZZARIA TEMÁTICA DO RIO DE JANEIRO
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] mb-6">
-          Entre na selva, viva o espetáculo e saboreie um <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-400">rodízio inesquecível!</span>
-        </h1>
-
-        <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-          Em São Gonçalo, cada jantar vira um show para toda a família: <strong>personagens vivos todos os dias</strong>, animais gigantes, o surpreendente <strong>aquário gigante no teto</strong> e espaço kids monitorado.
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card border border-jungle-800 hover:border-gold-400/50 rounded-2xl p-6 transition">
+        <span class="text-3xl block mb-3">🐠</span>
+        <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase mb-2">Novidade</span>
+        <h3 class="font-display text-lg font-bold text-white mb-2">Aquário Gigante no Teto</h3>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Peixes nadando bem acima das mesas em um salão tematizado como floresta tropical.
         </p>
-
-        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-          <a href="#reserva" class="bg-gold-400 hover:bg-gold-300 text-jungle-950 font-extrabold text-sm sm:text-base px-8 py-4 rounded-2xl gold-glow transition flex items-center justify-center gap-2">
-            <span>📲 GARANTIR MESA PELO WHATSAPP</span>
-          </a>
-          <a href="#aniversario" class="glass-card border border-jungle-700 hover:border-gold-400 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-2xl transition flex items-center justify-center gap-2">
-            <span>🎂 Condições para Aniversário</span>
-          </a>
-        </div>
-
-        <!-- Métricas de Autoridade -->
-        <div class="mt-10 pt-8 border-t border-jungle-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
-          <div>
-            <span class="font-display text-2xl sm:text-3xl font-bold text-gold-400 block">365 dias</span>
-            <span class="text-xs text-stone-400">Shows e personagens</span>
-          </div>
-          <div>
-            <span class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 block">100%</span>
-            <span class="text-xs text-stone-400">Cenário imersivo</span>
-          </div>
-          <div>
-            <span class="font-display text-2xl sm:text-3xl font-bold text-white block">Kids VIP</span>
-            <span class="text-xs text-stone-400">Espaço monitorado</span>
-          </div>
-        </div>
       </div>
 
-      <!-- Card Visual Interativo da Selva -->
-      <div class="lg:col-span-5">
-        <div class="glass-card border border-jungle-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
-          <div class="absolute -top-4 right-6 bg-emerald-500 text-jungle-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-lg">
-            NOVIDADE • AQUÁRIO NO TETO 🐠
-          </div>
+      <div class="glass-card border border-jungle-800 hover:border-gold-400/50 rounded-2xl p-6 transition">
+        <span class="text-3xl block mb-3">🎭</span>
+        <span class="inline-block px-2.5 py-0.5 rounded bg-gold-400/20 text-gold-300 text-[10px] font-bold uppercase mb-2">Diário</span>
+        <h3 class="font-display text-lg font-bold text-white mb-2">Personagens Vivos & Shows</h3>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Espetáculos teatrais interativos todas as noites, música e fotos com a turma da selva.
+        </p>
+      </div>
 
-          <div class="flex items-center gap-3 mb-6">
-            <span class="text-3xl animate-float">🌴</span>
-            <div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Por que as famílias amam?</h2>
-              <p class="text-xs text-stone-400">Entretenimento gastronômico completo em SG</p>
-            </div>
-          </div>
+      <div class="glass-card border border-jungle-800 hover:border-gold-400/50 rounded-2xl p-6 transition">
+        <span class="text-3xl block mb-3">🧸</span>
+        <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase mb-2">Segurança</span>
+        <h3 class="font-display text-lg font-bold text-white mb-2">Espaço Kids Monitorado</h3>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Área dedicada com monitores para os pequenos brincarem enquanto você aproveita o rodízio.
+        </p>
+      </div>
 
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-jungle-950/70 border border-jungle-800 flex items-start gap-3.5">
-              <span class="text-2xl">🐠</span>
-              <div>
-                <h3 class="font-bold text-white text-sm">Aquário Gigante Suspenso no Teto</h3>
-                <p class="text-xs text-stone-300 mt-0.5 leading-relaxed">Peixes nadando acima das mesas em um salão tematizado como floresta tropical.</p>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-jungle-950/70 border border-jungle-800 flex items-start gap-3.5">
-              <span class="text-2xl">🎭</span>
-              <div>
-                <h3 class="font-bold text-white text-sm">Espetáculos & Personagens Vivos</h3>
-                <p class="text-xs text-stone-300 mt-0.5 leading-relaxed">Apresentações teatrais interativas todas as noites, fotos nas mesas e muita energia.</p>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-jungle-950/70 border border-jungle-800 flex items-start gap-3.5">
-              <span class="text-2xl">🍕</span>
-              <div>
-                <h3 class="font-bold text-white text-sm">Rodízio Farto Salgado & Doce</h3>
-                <p class="text-xs text-stone-300 mt-0.5 leading-relaxed">Massas artesanais quentinhas sem parar + sabores doces que conquistam adultos e crianças.</p>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-jungle-950/70 border border-jungle-800 flex items-start gap-3.5">
-              <span class="text-2xl">🧸</span>
-              <div>
-                <h3 class="font-bold text-white text-sm">Espaço Kids com Monitores</h3>
-                <p class="text-xs text-stone-300 mt-0.5 leading-relaxed">Os pais jantam tranquilos enquanto os pequenos brincam em área segura e monitorada.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="glass-card border border-jungle-800 hover:border-gold-400/50 rounded-2xl p-6 transition">
+        <span class="text-3xl block mb-3">🦁</span>
+        <span class="inline-block px-2.5 py-0.5 rounded bg-gold-400/20 text-gold-300 text-[10px] font-bold uppercase mb-2">Cenário</span>
+        <h3 class="font-display text-lg font-bold text-white mb-2">Animais Gigantes & Fotos</h3>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Cenários instagramáveis espalhados por todo o salão para registrar momentos em família.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Roteiro da Noite (Tira dúvidas antes mesmo de chamarem no WhatsApp) -->
-  <section id="roteiro" class="py-16 px-4 sm:px-6 bg-jungle-900/40 border-y border-jungle-800/70">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-gold-400 text-xs font-extrabold uppercase tracking-[0.2em]">Planeje sua Visita</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
-          Como funciona a experiência na selva
-        </h2>
-        <p class="text-stone-400 text-sm mt-2">Tudo pensado para sua família chegar, fazer fotos incríveis e aproveitar cada minuto.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="glass-card border border-jungle-800 rounded-2xl p-6">
-          <span class="inline-block px-3 py-1 rounded-lg bg-gold-400/15 text-gold-300 text-xs font-bold mb-3">1º Passo • Chegada</span>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Fotos na Floresta</h3>
-          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">Recepção temática com animais gigantes, cenários instagramáveis e o aquário no teto.</p>
-        </div>
-
-        <div class="glass-card border border-jungle-800 rounded-2xl p-6">
-          <span class="inline-block px-3 py-1 rounded-lg bg-emerald-400/15 text-emerald-300 text-xs font-bold mb-3">2º Passo • Sabores</span>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Rodízio sem Parar</h3>
-          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">Entrada com acompanhamentos e dezenas de sabores de pizzas salgadas saindo do forno.</p>
-        </div>
-
-        <div class="glass-card border border-jungle-800 rounded-2xl p-6">
-          <span class="inline-block px-3 py-1 rounded-lg bg-gold-400/15 text-gold-300 text-xs font-bold mb-3">3º Passo • Showtime</span>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Espetáculo ao Vivo</h3>
-          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">Luzes, música e personagens vivos entram em cena interagindo com todas as mesas.</p>
-        </div>
-
-        <div class="glass-card border border-jungle-800 rounded-2xl p-6">
-          <span class="inline-block px-3 py-1 rounded-lg bg-emerald-400/15 text-emerald-300 text-xs font-bold mb-3">4º Passo • Celebração</span>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Doces & Parabéns</h3>
-          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">Rodada especial de pizzas doces e o parabéns mais animado de São Gonçalo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Passaporte Interativo de Aniversariante -->
-  <section id="aniversario" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-    <div class="glass-card border border-gold-400/40 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+  <!-- SEÇÃO: PASSAPORTE VIP DE ANIVERSÁRIO -->
+  <section id="aniversario" class="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="glass-card border border-gold-400/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold-400 text-jungle-950 text-xs font-extrabold uppercase tracking-wider mb-4">
             🎂 Especial Aniversariantes
           </span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">
-            Comemore seu aniversário com toda a turma da selva!
+            Comemore seu aniversário com show na sua mesa!
           </h2>
-          <p class="text-stone-300 text-sm sm:text-base leading-relaxed mb-6">
-            Reúna seus amigos e familiares no <strong>Mundo do Macaco</strong> e ganhe um momento especial de parabéns com os personagens vivos na sua mesa.
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed mb-5">
+            Emita seu <strong>Passaporte Pré-Reserva VIP</strong> abaixo e envie direto para nossa central verificar disponibilidade de mesas e condições para o seu grupo.
           </p>
-          <ul class="space-y-3 text-sm text-stone-200">
-            <li class="flex items-center gap-2.5"><span class="text-gold-400 font-bold">✓</span> Parabéns animado pelos personagens da casa</li>
-            <li class="flex items-center gap-2.5"><span class="text-gold-400 font-bold">✓</span> Reserva de área dedicada para seus convidados</li>
-            <li class="flex items-center gap-2.5"><span class="text-gold-400 font-bold">✓</span> Condições exclusivas para grupos (consulte regras do mês)</li>
+          <ul class="space-y-2.5 text-sm text-stone-200">
+            <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> Parabéns animado pelos personagens vivos</li>
+            <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> Área reservada para seus convidados</li>
+            <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> Atendimento prioritário no WhatsApp</li>
           </ul>
         </div>
 
-        <!-- Gerador de Voucher Digital -->
         <div class="lg:col-span-6 bg-jungle-950/90 border border-jungle-700 rounded-2xl p-6">
           <h3 class="font-display text-xl font-bold text-gold-300 mb-1">
-            🎟️ Emitir Pré-Reserva de Aniversário
+            🎟️ Gerar Passaporte VIP de Aniversário
           </h3>
-          <p class="text-xs text-stone-400 mb-5">
-            Gere seu código de solicitação e envie direto para nossa central validar:
+          <p class="text-xs text-stone-400 mb-4">
+            Preencha para criar seu código e abrir o atendimento no WhatsApp:
           </p>
 
           <form onsubmit="enviarAniversario(event)" class="space-y-3.5">
@@ -290,8 +295,8 @@
             </div>
 
             <button type="submit"
-              class="w-full bg-gold-400 hover:bg-gold-300 text-jungle-950 font-extrabold py-3.5 rounded-xl text-sm transition gold-glow">
-              🎂 CONSULTAR CONDIÇÕES DE ANIVERSÁRIO NO WHATSAPP
+              class="w-full bg-gold-400 hover:bg-gold-300 text-jungle-950 font-extrabold py-3.5 rounded-xl text-xs sm:text-sm transition gold-glow">
+              🎂 EMITIR PASSAPORTE E CONSULTAR NO WHATSAPP
             </button>
           </form>
         </div>
@@ -299,18 +304,18 @@
     </div>
   </section>
 
-  <!-- Cardápio / Sabores -->
-  <section id="cardapio" class="py-14 px-4 sm:px-6 bg-jungle-900/30 border-t border-jungle-800/70">
+  <!-- SEÇÃO: CARDÁPIO / RODÍZIO -->
+  <section id="cardapio" class="py-14 px-4 sm:px-6 bg-jungle-900/35 border-y border-jungle-800/70">
     <div class="max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-emerald-400 text-xs font-extrabold uppercase tracking-[0.2em]">Rodízio Completo</span>
-        <h2 class="font-display text-3xl font-bold text-white mt-2">Destaques do Nosso Forno</h2>
+        <h2 class="font-display text-3xl font-bold text-white mt-2">Sabor & Fartura sem Parar</h2>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
         <div class="glass-card border border-jungle-800 rounded-2xl p-6">
-          <div class="text-2xl mb-3">🧀</div>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Clássicas & Especiais</h3>
+          <div class="text-2xl mb-3">🍕</div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">Pizzas Salgadas</h3>
           <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
             Calabresa acebolada, Quatro Queijos, Frango com Catupiry, Portuguesa, Carne Seca com Abóbora, Marguerita e Camarão.
           </p>
@@ -318,7 +323,7 @@
 
         <div class="glass-card border border-jungle-800 rounded-2xl p-6">
           <div class="text-2xl mb-3">🍫</div>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Pizzas Doces Favoritas</h3>
+          <h3 class="font-display text-lg font-bold text-white mb-2">Pizzas Doces</h3>
           <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
             Brigadeiro cremoso, Chocolate com Morango, Prestígio, Banana Nevada, Confete colorido e Doce de Leite.
           </p>
@@ -328,23 +333,23 @@
           <div class="text-2xl mb-3">🍟</div>
           <h3 class="font-display text-lg font-bold text-white mb-2">Acompanhamentos</h3>
           <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-            Batata frita crocante, massas quentinhas e opções pensadas especialmente para o paladar das crianças.
+            Batata frita crocante, massas quentinhas e opções favoritas da criançada servidas na mesa.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Formulário Principal de Reserva de Mesa -->
-  <section id="reserva" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+  <!-- SEÇÃO: RESERVA RÁPIDA DE MESA -->
+  <section id="reserva" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
     <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 space-y-6">
-        <span class="text-gold-400 text-xs font-extrabold uppercase tracking-[0.2em]">Atendimento Direto</span>
+      <div class="lg:col-span-5 space-y-5">
+        <span class="text-gold-400 text-xs font-extrabold uppercase tracking-[0.2em]">Reserva Online</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-          Garanta sua mesa sem filas!
+          Garanta sua mesa sem espera!
         </h2>
-        <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
-          Envie sua solicitação agora mesmo e nossa equipe confirma o horário pelo WhatsApp oficial.
+        <p class="text-stone-300 text-sm leading-relaxed">
+          Preencha os dados ao lado para já enviar sua reserva formatada para o WhatsApp oficial do <strong>Mundo do Macaco</strong>.
         </p>
 
         <div class="glass-card border border-jungle-800 rounded-2xl p-5 space-y-3 text-sm">
@@ -352,14 +357,7 @@
             <span class="text-xl">📍</span>
             <div>
               <strong class="text-white block">São Gonçalo — RJ</strong>
-              <span class="text-xs text-stone-400">Fácil acesso • Ambiente climatizado</span>
-            </div>
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="text-xl">⏰</span>
-            <div>
-              <strong class="text-white block">Aberto Todos os Dias</strong>
-              <span class="text-xs text-stone-400">Espetáculos ao vivo todas as noites</span>
+              <span class="text-xs text-stone-400">Ambiente climatizado e temático</span>
             </div>
           </div>
           <div class="flex items-center gap-3">
@@ -370,19 +368,14 @@
             </div>
           </div>
         </div>
-
-        <a href="https://www.google.com/maps/search/?api=1&query=O+Espetacular+Mundo+do+Macaco+Sao+Goncalo" target="_blank"
-          class="inline-flex items-center gap-2 text-sm font-bold text-gold-400 hover:text-gold-300 transition">
-          🗺️ Abrir localização no Google Maps / Waze →
-        </a>
       </div>
 
       <div class="lg:col-span-7 glass-card border border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl">
         <h3 class="font-display text-2xl font-bold text-white mb-1">
-          Solicitar Reserva Rápida
+          Solicitar Reserva de Mesa
         </h3>
-        <p class="text-xs sm:text-sm text-stone-400 mb-6">
-          Preencha os campos abaixo para já abrir o WhatsApp com sua reserva organizada:
+        <p class="text-xs text-stone-400 mb-6">
+          Envio instantâneo para nossa equipe de atendimento:
         </p>
 
         <form onsubmit="enviarReserva(event)" class="space-y-4">
@@ -414,6 +407,7 @@
               <label class="block text-xs font-semibold text-stone-300 mb-1">Horário</label>
               <select id="resHora"
                 class="w-full px-3 py-3 rounded-xl bg-jungle-950 border border-jungle-700 text-white text-sm focus:outline-none focus:border-emerald-400">
+                <option value="18:30">18:30</option>
                 <option value="19:00">19:00</option>
                 <option value="19:30">19:30</option>
                 <option value="20:00" selected>20:00</option>
@@ -431,7 +425,7 @@
 
           <button type="submit"
             class="w-full bg-emerald-500 hover:bg-emerald-400 text-jungle-950 font-extrabold py-4 rounded-2xl text-sm sm:text-base transition shadow-xl shadow-emerald-500/20">
-            📲 ENVIAR RESERVA PARA O WHATSAPP
+            📲 CONFIRMAR RESERVA NO WHATSAPP
           </button>
         </form>
       </div>
@@ -448,7 +442,7 @@
     </a>
     <a href="https://www.google.com/maps/search/?api=1&query=O+Espetacular+Mundo+do+Macaco+Sao+Goncalo" target="_blank"
       class="bg-jungle-800 text-white font-bold text-xs py-2.5 rounded-xl text-center">
-      📍 Como Chegar
+      📍 Rota
     </a>
   </div>
 
@@ -457,7 +451,7 @@
     <p class="font-display text-base text-white font-bold mb-1">
       O Espetacular Mundo do Macaco • São Gonçalo, RJ
     </p>
-    <p class="mb-3">A maior pizzaria temática do Rio de Janeiro • Rodízio + Personagens Vivos + Espetáculos</p>
+    <p class="mb-3">Rodízio completo • Personagens vivos • Espetáculos todos os dias</p>
     <p class="text-stone-500">
       Protótipo comercial criado por <strong class="text-gold-400">RD Digital</strong>
     </p>
@@ -465,6 +459,20 @@
 
   <script>
     const WHATSAPP_OFICIAL = "5521975234444";
+
+    // Atualiza automaticamente o badge de funcionamento conforme o horário
+    (function atualizarStatus() {
+      const hora = new Date().getHours();
+      const dot = document.getElementById("statusDot");
+      const texto = document.getElementById("statusTexto");
+      if (hora >= 18 && hora <= 23) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+        texto.textContent = "Aberto agora • Espetáculos hoje";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-gold-400";
+        texto.textContent = "Abre hoje às 18:00 • Reserve sua mesa";
+      }
+    })();
 
     function formatarDataBR(iso) {
       if (!iso) return "";
