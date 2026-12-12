@@ -379,7 +379,6 @@
         </h2>
       </div>
 
-      <!-- Grade dos 4 Botões de Setor -->
       <div class="grid sm:grid-cols-2 gap-3.5 mb-5">
         <button type="button" onclick="selecionarSetor('aquario', this)"
           class="setor-btn setor-ativo card-3d text-left p-5 rounded-2xl border border-white/15">
@@ -418,12 +417,10 @@
         </button>
       </div>
 
-      <!-- PAINEL DEMONSTRATIVO DO SETOR SELECIONADO (Sem sobreposição de selos!) -->
+      <!-- PAINEL DEMONSTRATIVO DO SETOR SELECIONADO -->
       <div id="previewSetorCard" class="card-3d rounded-3xl overflow-hidden border-2 border-gold-400/50 transition-all duration-300">
-        <!-- Cenário Visual Ilustrado -->
         <div id="previewCenarioBg" class="relative min-h-[220px] sm:min-h-[245px] w-full bg-gradient-to-b from-[#073B57] via-[#0B5A7A] to-[#041D2B] flex flex-col justify-between p-4 overflow-hidden">
 
-          <!-- Barra Superior Limpa (Selos lado a lado com quebra automática, sem encavalar) -->
           <div class="w-full flex flex-wrap items-center justify-between gap-2 z-10">
             <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-bold text-stone-200">
               📸 Prévia • Foto Real do Setor
@@ -433,7 +430,6 @@
             </span>
           </div>
 
-          <!-- Cena Ilustrada Central -->
           <div id="previewCenaArte" class="text-center animate-swim my-auto py-3">
             <div class="text-5xl sm:text-6xl mb-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">🐠🦈🐡</div>
             <div class="inline-block px-4 py-1 rounded-full bg-black/35 border border-white/20 text-[11px] font-bold text-aqua-400">
@@ -444,7 +440,6 @@
           <div class="h-1"></div>
         </div>
 
-        <!-- Detalhes do Setor + Botão de Ação -->
         <div class="p-5 sm:p-6 bg-black/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400 block">Setor Selecionado</span>
@@ -468,7 +463,7 @@
       </div>
     </section>
 
-    <!-- 4. PASSAPORTE COLECIONADOR (ATUALIZAÇÃO INSTANTÂNEA AO ESCOLHER #01, #02, #03, #04) -->
+    <!-- 4. PASSAPORTE COLECIONADOR -->
     <section id="passaporte-kids" class="py-8 px-5 max-w-3xl mx-auto">
       <div class="card-3d rounded-3xl p-6 sm:p-8">
         <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-emerald-400 block mb-1">
@@ -498,9 +493,13 @@
               class="btn-3d-emerald w-full font-modern font-extrabold py-3.5 rounded-xl text-xs sm:text-sm">
               Vincular Mascotinho à Reserva
             </button>
+
+            <div id="feedbackPassaporte" class="hidden text-center text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/40 rounded-xl py-2.5 px-3">
+              ✓ Passaporte vinculado à sua reserva!
+            </div>
           </form>
 
-          <!-- Cartão 3D do Passaporte (Reage ao vivo!) -->
+          <!-- Cartão 3D do Passaporte -->
           <div class="tilt-card bg-black/45 border border-gold-400/40 rounded-2xl p-5 shadow-xl">
             <div class="flex items-center justify-between mb-4">
               <span class="text-[10px] font-bold uppercase tracking-widest text-stone-400">Passaporte Digital</span>
@@ -516,7 +515,6 @@
               </div>
             </div>
 
-            <!-- 4 Slots Clicáveis do Álbum -->
             <div class="grid grid-cols-4 gap-2 text-center pt-3 border-t border-white/10 text-xs">
               <button type="button" onclick="escolherSlotDireto(0)" id="slotMascote0"
                 class="slot-mascote-ativo p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
@@ -535,6 +533,33 @@
                 🦜<span class="block text-[9px] mt-0.5">#04</span>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA RÁPIDA DE INFORMAÇÕES (EDITÁVEL PELO CLIENTE) -->
+    <section class="py-4 px-5 max-w-3xl mx-auto">
+      <div class="card-3d rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">Informações do Rodízio</span>
+          <span class="text-[10px] text-stone-400">Valores demonstrativos</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-3">
+            <span class="block text-[10px] text-stone-400">Ter a Qui</span>
+            <strong class="font-display text-base sm:text-lg text-white">R$ 79,90</strong>
+            <span class="block text-[9px] text-emerald-400">Rodízio Completo</span>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-3">
+            <span class="block text-[10px] text-stone-400">Sex a Dom</span>
+            <strong class="font-display text-base sm:text-lg text-gold-400">R$ 89,90</strong>
+            <span class="block text-[9px] text-gold-300">Com Shows Extras</span>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-3">
+            <span class="block text-[10px] text-stone-400">Crianças</span>
+            <strong class="font-display text-base sm:text-lg text-aqua-400">Grátis</strong>
+            <span class="block text-[9px] text-stone-300">Até 4 anos</span>
           </div>
         </div>
       </div>
@@ -639,6 +664,13 @@
       <p class="text-white font-semibold mb-1">O Espetacular Mundo do Macaco • São Gonçalo, RJ</p>
       <p>Protótipo 3D desenvolvido por <span class="text-gold-400 font-bold">RD Digital</span></p>
     </footer>
+
+    <!-- Botão Flutuante Rápido: Alternar Selva / Aquário -->
+    <button type="button" onclick="alternarAmbienteRapido()"
+      class="fixed bottom-4 right-4 z-30 btn-3d-glass px-4 py-2.5 rounded-full flex items-center gap-2 text-xs font-bold text-white backdrop-blur-xl border border-gold-400/40 shadow-2xl">
+      <span id="fabAmbienteIcone">🐠</span>
+      <span id="fabAmbienteTexto">Ver Modo Aquário</span>
+    </button>
   </main>
 
   <script>
@@ -696,6 +728,14 @@
       }
     };
 
+    (function travarDatasPassadas() {
+      const hoje = new Date().toISOString().split("T")[0];
+      const campoRes = document.getElementById("resData");
+      const campoConv = document.getElementById("convData");
+      if (campoRes) campoRes.min = hoje;
+      if (campoConv) campoConv.min = hoje;
+    })();
+
     function selecionarSetor(chave, btn) {
       document.querySelectorAll(".setor-btn").forEach(b => b.classList.remove("setor-ativo"));
       btn.classList.add("setor-ativo");
@@ -721,7 +761,6 @@
         .join("");
     }
 
-    // Atualiza o Cartão de Mascotinhos em Tempo Real ao trocar o select ou digitar o nome
     function atualizarPreviewMascote() {
       const idx = parseInt(document.getElementById("kidMascote").value, 10) || 0;
       const item = MASCOTES_LISTA[idx];
@@ -729,11 +768,7 @@
 
       document.getElementById("passaporteAvatar").textContent = item.emoji;
       document.getElementById("passaporteMascoteDisplay").textContent = item.titulo;
-      if (nomeDigitado) {
-        document.getElementById("passaporteNomeDisplay").textContent = nomeDigitado;
-      } else {
-        document.getElementById("passaporteNomeDisplay").textContent = "Nome da Criança";
-      }
+      document.getElementById("passaporteNomeDisplay").textContent = nomeDigitado || "Nome da Criança";
 
       for (let i = 0; i < 4; i++) {
         const slot = document.getElementById("slotMascote" + i);
@@ -745,7 +780,6 @@
       }
     }
 
-    // Permite tocar direto no #01, #02, #03 ou #04 no cartão
     function escolherSlotDireto(idx) {
       document.getElementById("kidMascote").value = String(idx);
       atualizarPreviewMascote();
@@ -762,12 +796,18 @@
       document.getElementById("passaporteCodigo").textContent = codigo;
 
       passaporteAtual = `${nome} (${codigo}) • ${item.titulo}`;
-      localStorage.setItem("macaco_passaporte_v62", JSON.stringify({ nome, idx, codigo }));
+      localStorage.setItem("macaco_passaporte_v63", JSON.stringify({ nome, idx, codigo }));
       atualizarResumoExtras();
+
+      const fb = document.getElementById("feedbackPassaporte");
+      if (fb) {
+        fb.classList.remove("hidden");
+        setTimeout(() => fb.classList.add("hidden"), 4000);
+      }
     }
 
     (function carregarPassaporte() {
-      const salvo = localStorage.getItem("macaco_passaporte_v62");
+      const salvo = localStorage.getItem("macaco_passaporte_v63");
       if (salvo) {
         const d = JSON.parse(salvo);
         document.getElementById("kidNome").value = d.nome;
@@ -834,6 +874,8 @@
       const btnA = document.getElementById("btnTemaAquario");
       const emoji = document.getElementById("emblemaEmoji");
       const sub = document.getElementById("subtituloAmbiente");
+      const fabIcone = document.getElementById("fabAmbienteIcone");
+      const fabTexto = document.getElementById("fabAmbienteTexto");
 
       if (modo === "aquario") {
         body.classList.add("tema-aquario");
@@ -841,13 +883,22 @@
         btnF.className = "px-3 py-1 rounded-full text-stone-300 hover:text-white transition";
         emoji.textContent = "🐠";
         sub.textContent = "Modo Aquário: jante sob o teto panorâmico cheio de vida marinha.";
+        if (fabIcone) fabIcone.textContent = "🌴";
+        if (fabTexto) fabTexto.textContent = "Ver Modo Selva";
       } else {
         body.classList.remove("tema-aquario");
         btnF.className = "px-3 py-1 rounded-full bg-gold-400 text-jungle-950 transition";
         btnA.className = "px-3 py-1 rounded-full text-stone-300 hover:text-white transition";
         emoji.textContent = "🦍";
         sub.textContent = "Rodízio completo, espetáculos ao vivo na floresta e o aquário gigante no teto.";
+        if (fabIcone) fabIcone.textContent = "🐠";
+        if (fabTexto) fabTexto.textContent = "Ver Modo Aquário";
       }
+    }
+
+    function alternarAmbienteRapido() {
+      const emAquario = document.body.classList.contains("tema-aquario");
+      mudarAmbiente(emAquario ? "floresta" : "aquario");
     }
 
     function abrirBauSurpresa() {
