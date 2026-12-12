@@ -121,8 +121,8 @@
     }
 
     @keyframes swimSlow {
-      0%, 100% { transform: translateX(-8px) translateY(0px); }
-      50% { transform: translateX(10px) translateY(-5px); }
+      0%, 100% { transform: translateX(-6px) translateY(0px); }
+      50% { transform: translateX(8px) translateY(-4px); }
     }
     .animate-swim {
       animation: swimSlow 4.5s ease-in-out infinite;
@@ -197,6 +197,13 @@
       font-weight: 800 !important;
       border-color: #FACC15 !important;
       box-shadow: 0 3px 0 #A16207 !important;
+    }
+    .slot-mascote-ativo {
+      background: rgba(250, 204, 21, 0.22) !important;
+      border-color: #FACC15 !important;
+      color: #FDE047 !important;
+      font-weight: 800 !important;
+      transform: scale(1.04);
     }
   </style>
 </head>
@@ -411,27 +418,30 @@
         </button>
       </div>
 
-      <!-- PAINEL DEMONSTRATIVO DO SETOR SELECIONADO (Muda ao clicar!) -->
+      <!-- PAINEL DEMONSTRATIVO DO SETOR SELECIONADO (Sem sobreposição de selos!) -->
       <div id="previewSetorCard" class="card-3d rounded-3xl overflow-hidden border-2 border-gold-400/50 transition-all duration-300">
-        <!-- Cenário Visual Ilustrado (Placeholder Demonstrativo para Foto Real) -->
-        <div id="previewCenarioBg" class="relative h-52 sm:h-60 w-full bg-gradient-to-b from-[#073B57] via-[#0B5A7A] to-[#041D2B] flex flex-col items-center justify-center p-4 overflow-hidden">
-          <!-- Selo Demonstrativo -->
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-bold text-stone-200">
-            📸 Prévia Demonstrativa • Espaço para Foto Real do Setor
-          </span>
+        <!-- Cenário Visual Ilustrado -->
+        <div id="previewCenarioBg" class="relative min-h-[220px] sm:min-h-[245px] w-full bg-gradient-to-b from-[#073B57] via-[#0B5A7A] to-[#041D2B] flex flex-col justify-between p-4 overflow-hidden">
 
-          <!-- Lotação Simulada -->
-          <span id="previewLotacao" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300">
-            ● Disponível hoje
-          </span>
+          <!-- Barra Superior Limpa (Selos lado a lado com quebra automática, sem encavalar) -->
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 z-10">
+            <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-bold text-stone-200">
+              📸 Prévia • Foto Real do Setor
+            </span>
+            <span id="previewLotacao" class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300">
+              ● Alta procura hoje
+            </span>
+          </div>
 
-          <!-- Cena Ilustrada Dinâmica -->
-          <div id="previewCenaArte" class="text-center animate-swim mt-4">
+          <!-- Cena Ilustrada Central -->
+          <div id="previewCenaArte" class="text-center animate-swim my-auto py-3">
             <div class="text-5xl sm:text-6xl mb-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">🐠🦈🐡</div>
-            <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold text-aqua-400">
+            <div class="inline-block px-4 py-1 rounded-full bg-black/35 border border-white/20 text-[11px] font-bold text-aqua-400">
               Teto Panorâmico com Aquário Gigante
             </div>
           </div>
+
+          <div class="h-1"></div>
         </div>
 
         <!-- Detalhes do Setor + Botão de Ação -->
@@ -458,7 +468,7 @@
       </div>
     </section>
 
-    <!-- 4. PASSAPORTE COLECIONADOR (CADASTRO PELOS PAIS) -->
+    <!-- 4. PASSAPORTE COLECIONADOR (ATUALIZAÇÃO INSTANTÂNEA AO ESCOLHER #01, #02, #03, #04) -->
     <section id="passaporte-kids" class="py-8 px-5 max-w-3xl mx-auto">
       <div class="card-3d rounded-3xl p-6 sm:p-8">
         <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-emerald-400 block mb-1">
@@ -473,15 +483,15 @@
 
         <div class="grid md:grid-cols-2 gap-6 items-center">
           <form onsubmit="salvarPassaporte(event)" class="space-y-3">
-            <input type="text" id="kidNome" required placeholder="Nome da criança (cadastrado pelos pais)"
+            <input type="text" id="kidNome" oninput="atualizarPreviewMascote()" required placeholder="Nome da criança (cadastrado pelos pais)"
               class="w-full px-4 py-3.5 rounded-xl bg-black/45 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400" />
 
-            <select id="kidMascote"
+            <select id="kidMascote" onchange="atualizarPreviewMascote()"
               class="w-full px-4 py-3.5 rounded-xl bg-jungle-950 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400">
-              <option value="🦍 Gorila Rei (#01)">🦍 Gorila Rei — Edição #01</option>
-              <option value="🐠 Tubarão do Aquário (#02)">🐠 Tubarão do Aquário — Edição #02</option>
-              <option value="🦁 Leão do Palco (#03)">🦁 Leão do Palco — Edição #03</option>
-              <option value="🦜 Arara da Selva (#04)">🦜 Arara da Selva — Edição #04</option>
+              <option value="0">🦍 Gorila Rei — Edição #01</option>
+              <option value="1">🐠 Tubarão do Aquário — Edição #02</option>
+              <option value="2">🦁 Leão do Palco — Edição #03</option>
+              <option value="3">🦜 Arara da Selva — Edição #04</option>
             </select>
 
             <button type="submit"
@@ -490,26 +500,40 @@
             </button>
           </form>
 
-          <!-- Cartão 3D do Passaporte -->
+          <!-- Cartão 3D do Passaporte (Reage ao vivo!) -->
           <div class="tilt-card bg-black/45 border border-gold-400/40 rounded-2xl p-5 shadow-xl">
             <div class="flex items-center justify-between mb-4">
               <span class="text-[10px] font-bold uppercase tracking-widest text-stone-400">Passaporte Digital</span>
               <span id="passaporteCodigo" class="text-xs font-mono font-bold text-gold-400">#COL-2026</span>
             </div>
             <div class="flex items-center gap-3.5 mb-4">
-              <div id="passaporteAvatar" class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-2xl">
+              <div id="passaporteAvatar" class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-2xl transition-all">
                 🦍
               </div>
               <div>
                 <strong id="passaporteNomeDisplay" class="font-display text-lg text-white block">Nome da Criança</strong>
-                <span id="passaporteMascoteDisplay" class="text-xs text-stone-300">Gorila Rei (#01)</span>
+                <span id="passaporteMascoteDisplay" class="text-xs text-gold-300 font-semibold">🦍 Gorila Rei — Edição #01</span>
               </div>
             </div>
+
+            <!-- 4 Slots Clicáveis do Álbum -->
             <div class="grid grid-cols-4 gap-2 text-center pt-3 border-t border-white/10 text-xs">
-              <div class="p-2 rounded-xl bg-gold-400/20 border border-gold-400/50 text-gold-300 font-bold">🦍<span class="block text-[9px] mt-0.5">#01</span></div>
-              <div class="p-2 rounded-xl bg-white/[0.04] text-stone-400">🐠<span class="block text-[9px] mt-0.5">#02</span></div>
-              <div class="p-2 rounded-xl bg-white/[0.04] text-stone-400">🦁<span class="block text-[9px] mt-0.5">#03</span></div>
-              <div class="p-2 rounded-xl bg-white/[0.04] text-stone-400">🦜<span class="block text-[9px] mt-0.5">#04</span></div>
+              <button type="button" onclick="escolherSlotDireto(0)" id="slotMascote0"
+                class="slot-mascote-ativo p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
+                🦍<span class="block text-[9px] mt-0.5">#01</span>
+              </button>
+              <button type="button" onclick="escolherSlotDireto(1)" id="slotMascote1"
+                class="p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
+                🐠<span class="block text-[9px] mt-0.5">#02</span>
+              </button>
+              <button type="button" onclick="escolherSlotDireto(2)" id="slotMascote2"
+                class="p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
+                🦁<span class="block text-[9px] mt-0.5">#03</span>
+              </button>
+              <button type="button" onclick="escolherSlotDireto(3)" id="slotMascote3"
+                class="p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
+                🦜<span class="block text-[9px] mt-0.5">#04</span>
+              </button>
             </div>
           </div>
         </div>
@@ -622,7 +646,13 @@
     let brindeAtual = "";
     let passaporteAtual = "";
 
-    // Dados Demonstrativos dos 4 Setores (para visualização imediata antes das fotos reais)
+    const MASCOTES_LISTA = [
+      { emoji: "🦍", titulo: "🦍 Gorila Rei — Edição #01" },
+      { emoji: "🐠", titulo: "🐠 Tubarão do Aquário — Edição #02" },
+      { emoji: "🦁", titulo: "🦁 Leão do Palco — Edição #03" },
+      { emoji: "🦜", titulo: "🦜 Arara da Selva — Edição #04" }
+    ];
+
     const SETORES_INFO = {
       aquario: {
         nome: "Debaixo do Aquário Gigante",
@@ -677,7 +707,7 @@
       document.getElementById("previewLotacao").textContent = info.lotacao;
 
       const bgDiv = document.getElementById("previewCenarioBg");
-      bgDiv.className = `relative h-52 sm:h-60 w-full bg-gradient-to-b ${info.bg} flex flex-col items-center justify-center p-4 overflow-hidden transition-all duration-500`;
+      bgDiv.className = `relative min-h-[220px] sm:min-h-[245px] w-full bg-gradient-to-b ${info.bg} flex flex-col justify-between p-4 overflow-hidden transition-all duration-500`;
 
       document.getElementById("previewCenaArte").innerHTML = `
         <div class="text-5xl sm:text-6xl mb-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">${info.emojis}</div>
@@ -691,7 +721,65 @@
         .join("");
     }
 
-    // Gera Partículas Luminosas 3D
+    // Atualiza o Cartão de Mascotinhos em Tempo Real ao trocar o select ou digitar o nome
+    function atualizarPreviewMascote() {
+      const idx = parseInt(document.getElementById("kidMascote").value, 10) || 0;
+      const item = MASCOTES_LISTA[idx];
+      const nomeDigitado = document.getElementById("kidNome").value.trim();
+
+      document.getElementById("passaporteAvatar").textContent = item.emoji;
+      document.getElementById("passaporteMascoteDisplay").textContent = item.titulo;
+      if (nomeDigitado) {
+        document.getElementById("passaporteNomeDisplay").textContent = nomeDigitado;
+      } else {
+        document.getElementById("passaporteNomeDisplay").textContent = "Nome da Criança";
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const slot = document.getElementById("slotMascote" + i);
+        if (i === idx) {
+          slot.classList.add("slot-mascote-ativo");
+        } else {
+          slot.classList.remove("slot-mascote-ativo");
+        }
+      }
+    }
+
+    // Permite tocar direto no #01, #02, #03 ou #04 no cartão
+    function escolherSlotDireto(idx) {
+      document.getElementById("kidMascote").value = String(idx);
+      atualizarPreviewMascote();
+    }
+
+    function salvarPassaporte(e) {
+      e.preventDefault();
+      const nome = document.getElementById("kidNome").value.trim();
+      const idx = parseInt(document.getElementById("kidMascote").value, 10) || 0;
+      const item = MASCOTES_LISTA[idx];
+      const codigo = "#COL-" + Math.floor(1000 + Math.random() * 9000);
+
+      atualizarPreviewMascote();
+      document.getElementById("passaporteCodigo").textContent = codigo;
+
+      passaporteAtual = `${nome} (${codigo}) • ${item.titulo}`;
+      localStorage.setItem("macaco_passaporte_v62", JSON.stringify({ nome, idx, codigo }));
+      atualizarResumoExtras();
+    }
+
+    (function carregarPassaporte() {
+      const salvo = localStorage.getItem("macaco_passaporte_v62");
+      if (salvo) {
+        const d = JSON.parse(salvo);
+        document.getElementById("kidNome").value = d.nome;
+        document.getElementById("kidMascote").value = String(d.idx);
+        document.getElementById("passaporteCodigo").textContent = d.codigo;
+        atualizarPreviewMascote();
+        const item = MASCOTES_LISTA[d.idx];
+        passaporteAtual = `${d.nome} (${d.codigo}) • ${item.titulo}`;
+        atualizarResumoExtras();
+      }
+    })();
+
     (function criarParticulas() {
       const container = document.getElementById("particlesContainer");
       for (let i = 0; i < 18; i++) {
@@ -786,36 +874,6 @@
       btn.classList.add("hora-ativa");
       document.getElementById("resHora").value = horaTexto;
     }
-
-    function salvarPassaporte(e) {
-      e.preventDefault();
-      const nome = document.getElementById("kidNome").value.trim();
-      const mascote = document.getElementById("kidMascote").value;
-      const emoji = mascote.split(" ")[0];
-      const codigo = "#COL-" + Math.floor(1000 + Math.random() * 9000);
-
-      document.getElementById("passaporteNomeDisplay").textContent = nome;
-      document.getElementById("passaporteMascoteDisplay").textContent = mascote;
-      document.getElementById("passaporteAvatar").textContent = emoji;
-      document.getElementById("passaporteCodigo").textContent = codigo;
-
-      passaporteAtual = `${nome} (${codigo}) • ${mascote}`;
-      localStorage.setItem("macaco_passaporte_3d", JSON.stringify({ nome, mascote, emoji, codigo }));
-      atualizarResumoExtras();
-    }
-
-    (function carregarPassaporte() {
-      const salvo = localStorage.getItem("macaco_passaporte_3d");
-      if (salvo) {
-        const d = JSON.parse(salvo);
-        document.getElementById("passaporteNomeDisplay").textContent = d.nome;
-        document.getElementById("passaporteMascoteDisplay").textContent = d.mascote;
-        document.getElementById("passaporteAvatar").textContent = d.emoji;
-        document.getElementById("passaporteCodigo").textContent = d.codigo;
-        passaporteAtual = `${d.nome} (${d.codigo}) • ${d.mascote}`;
-        atualizarResumoExtras();
-      }
-    })();
 
     function atualizarResumoExtras() {
       const box = document.getElementById("resExtrasBox");
