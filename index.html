@@ -1,986 +1,392 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>O Espetacular Mundo do Macaco | Experiência 3D • São Gonçalo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Fredoka', 'sans-serif'],
-            modern: ['Outfit', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            jungle: {
-              950: '#04120B',
-              900: '#0A2617',
-              800: '#123D26',
-              700: '#1A5937',
-            },
-            aqua: {
-              950: '#03131E',
-              900: '#07283D',
-              400: '#22D3EE',
-            },
-            gold: {
-              300: '#FDE047',
-              400: '#FACC15',
-              500: '#EAB308',
-              600: '#B45309',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    :root {
-      --sky-top: #0D3821;
-      --sky-mid: #061C11;
-      --sky-bot: #030D08;
-      --ray-color: rgba(250, 204, 21, 0.13);
-      --particle-color: #FDE047;
-      --card-bg: rgba(10, 32, 20, 0.65);
-      --card-border: rgba(250, 204, 21, 0.25);
-    }
-    body.tema-aquario {
-      --sky-top: #093E5C;
-      --sky-mid: #041F30;
-      --sky-bot: #020E17;
-      --ray-color: rgba(34, 211, 238, 0.16);
-      --particle-color: #67E8F9;
-      --card-bg: rgba(6, 32, 48, 0.68);
-      --card-border: rgba(34, 211, 238, 0.30);
-    }
-
-    body {
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bot) 100%);
-      background-attachment: fixed;
-      transition: background 0.6s ease;
-      overflow-x: hidden;
-    }
-
-    .sun-rays {
-      position: fixed;
-      inset: -20% -20% auto -20%;
-      height: 85vh;
-      background:
-        conic-gradient(from 155deg at 50% -10%, transparent 0deg, var(--ray-color) 18deg, transparent 36deg, var(--ray-color) 54deg, transparent 75deg);
-      filter: blur(18px);
-      pointer-events: none;
-      z-index: 0;
-      animation: swayRays 9s ease-in-out infinite alternate;
-    }
-    @keyframes swayRays {
-      0% { transform: rotate(-3deg) scale(1.02); opacity: 0.85; }
-      100% { transform: rotate(3deg) scale(1.06); opacity: 1; }
-    }
-
-    .leaf-layer-back {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.35;
-      transition: transform 0.2s ease-out;
-    }
-    .leaf-layer-front {
-      position: fixed;
-      top: -10px;
-      left: -12px;
-      right: -12px;
-      pointer-events: none;
-      z-index: 20;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
-      transition: transform 0.15s ease-out;
-    }
-
-    .particle {
-      position: fixed;
-      border-radius: 9999px;
-      background: var(--particle-color);
-      box-shadow: 0 0 12px var(--particle-color);
-      pointer-events: none;
-      z-index: 2;
-      animation: floatUp linear infinite;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
-      20% { opacity: 0.9; }
-      80% { opacity: 0.8; }
-      100% { transform: translateY(-10vh) scale(1.15); opacity: 0; }
-    }
-
-    @keyframes swimSlow {
-      0%, 100% { transform: translateX(-6px) translateY(0px); }
-      50% { transform: translateX(8px) translateY(-4px); }
-    }
-    .animate-swim {
-      animation: swimSlow 4.5s ease-in-out infinite;
-    }
-
-    .card-3d {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow:
-        0 22px 45px -15px rgba(0, 0, 0, 0.75),
-        inset 0 1px 1px rgba(255, 255, 255, 0.16);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease, border-color 0.3s ease;
-    }
-
-    .btn-3d-gold {
-      background: linear-gradient(180deg, #FDE047 0%, #FACC15 60%, #EAB308 100%);
-      color: #04120B;
-      box-shadow:
-        0 6px 0 #A16207,
-        0 14px 26px rgba(250, 204, 21, 0.32),
-        inset 0 2px 1px rgba(255, 255, 255, 0.65);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .btn-3d-gold:active {
-      transform: translateY(4px);
-      box-shadow:
-        0 2px 0 #A16207,
-        0 6px 14px rgba(250, 204, 21, 0.25);
-    }
-
-    .btn-3d-emerald {
-      background: linear-gradient(180deg, #34D399 0%, #10B981 60%, #059669 100%);
-      color: #04120B;
-      box-shadow:
-        0 6px 0 #065F46,
-        0 14px 26px rgba(16, 185, 129, 0.30),
-        inset 0 2px 1px rgba(255, 255, 255, 0.55);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .btn-3d-emerald:active {
-      transform: translateY(4px);
-      box-shadow:
-        0 2px 0 #065F46,
-        0 6px 14px rgba(16, 185, 129, 0.22);
-    }
-
-    .btn-3d-glass {
-      background: linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 5px 0 rgba(0, 0, 0, 0.55),
-        0 10px 20px rgba(0, 0, 0, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.22);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .btn-3d-glass:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
-    }
-
-    .setor-ativo {
-      border-color: #FACC15 !important;
-      background: linear-gradient(160deg, rgba(250, 204, 21, 0.18) 0%, rgba(10, 32, 20, 0.90) 100%) !important;
-      box-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
-    }
-    .hora-ativa {
-      background: linear-gradient(180deg, #FDE047 0%, #EAB308 100%) !important;
-      color: #04120B !important;
-      font-weight: 800 !important;
-      border-color: #FACC15 !important;
-      box-shadow: 0 3px 0 #A16207 !important;
-    }
-    .slot-mascote-ativo {
-      background: rgba(250, 204, 21, 0.22) !important;
-      border-color: #FACC15 !important;
-      color: #FDE047 !important;
-      font-weight: 800 !important;
-      transform: scale(1.04);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Espetacular Mundo do Macaco | Pizzaria Temática em São Gonçalo</title>
+<meta name="description" content="Rodízio completo, espetáculos ao vivo e aquário gigante no teto. Escolha seu setor e reserve pelo WhatsApp.">
+<meta name="theme-color" content="#061C11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="O Espetacular Mundo do Macaco">
+<meta property="og:description" content="Rodízio, shows ao vivo e aquário gigante no teto. Reserve pelo WhatsApp.">
+<!-- Quando tiver foto real: <meta property="og:image" content="https://SEU-DOMINIO/og.jpg"> -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"O Espetacular Mundo do Macaco","servesCuisine":"Pizza","telephone":"+5521975234444","address":{"@type":"PostalAddress","addressLocality":"São Gonçalo","addressRegion":"RJ","addressCountry":"BR"}}</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['Fredoka','sans-serif'],sans:['Plus Jakarta Sans','sans-serif']},colors:{jungle:{950:'#04120B'},aqua:{400:'#22D3EE'},gold:{300:'#FDE047',400:'#FACC15'}}}}}
+</script>
+<style>
+:root{--top:#0D3821;--mid:#061C11;--bot:#030D08;--ray:rgba(250,204,21,.12);--pc:#FDE047;--card:rgba(10,32,20,.82);--bd:rgba(250,204,21,.28);--ac:#FACC15}
+body.tema-aquario{--top:#093E5C;--mid:#041F30;--bot:#020E17;--ray:rgba(34,211,238,.14);--pc:#67E8F9;--card:rgba(6,32,48,.84);--bd:rgba(34,211,238,.32);--ac:#22D3EE}
+body{background:var(--bot);overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--top),var(--mid) 45%,var(--bot))}
+.rays{position:fixed;inset:-20% -20% auto;height:80vh;z-index:0;pointer-events:none;background:conic-gradient(from 155deg at 50% -10%,transparent 0,var(--ray) 18deg,transparent 36deg,var(--ray) 54deg,transparent 75deg);animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{opacity:.55}}
+.leaf{position:fixed;left:0;right:0;pointer-events:none;will-change:transform}
+#leafBack{top:0;z-index:1;opacity:.35}
+#leafFront{top:-8px;z-index:20;display:flex;justify-content:space-between}
+.pt{position:fixed;bottom:0;border-radius:9999px;background:var(--pc);pointer-events:none;z-index:2;opacity:0;animation:up linear infinite;will-change:transform}
+@keyframes up{0%{transform:translateY(0);opacity:0}20%{opacity:.8}80%{opacity:.7}100%{transform:translateY(-110vh);opacity:0}}
+.animate-swim{animation:swim 4.5s ease-in-out infinite}
+@keyframes swim{50%{transform:translate(8px,-4px)}}
+body.paused .pt,body.paused .rays,body.paused .animate-swim{animation-play-state:paused}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1.5rem;box-shadow:0 18px 36px -16px rgba(0,0,0,.7),inset 0 1px 1px rgba(255,255,255,.14);transition:transform .2s ease,border-color .3s}
+@media(min-width:768px){.card{backdrop-filter:blur(12px)}}
+.b3{display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:1rem;min-height:48px;transition:transform .12s,box-shadow .12s}
+.gold{background:linear-gradient(#FDE047,#EAB308);color:#04120B;box-shadow:0 6px 0 #A16207,0 12px 22px rgba(250,204,21,.25)}
+.gold:active{transform:translateY(4px);box-shadow:0 2px 0 #A16207}
+.emerald{background:linear-gradient(#34D399,#059669);color:#04120B;box-shadow:0 6px 0 #065F46}
+.emerald:active{transform:translateY(4px);box-shadow:0 2px 0 #065F46}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:0 5px 0 rgba(0,0,0,.55);color:#fff}
+.glass:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.55)}
+.setor[aria-pressed=true]{border-color:var(--ac);background:linear-gradient(160deg,rgba(250,204,21,.16),rgba(10,32,20,.92));box-shadow:0 0 22px rgba(250,204,21,.2)}
+.hora[aria-pressed=true]{background:linear-gradient(#FDE047,#EAB308);color:#04120B;box-shadow:0 3px 0 #A16207}
+.slot[aria-pressed=true]{background:rgba(250,204,21,.22);border-color:#FACC15;color:#FDE047;transform:scale(1.04)}
+.tbtn[aria-pressed=true]{background:var(--ac);color:#04120B}
+.in{width:100%;padding:.9rem 1rem;border-radius:.75rem;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:16px}
+.in:focus{outline:none;border-color:#FACC15}
+select.in option{background:#04120B}
+input[type=date]{color-scheme:dark}
+:focus-visible{outline:3px solid #FDE047;outline-offset:3px}
+.bau-ico{display:inline-block;font-size:4.5rem;line-height:1}
+.abre{animation:shake .65s ease-in-out}
+@keyframes shake{20%{transform:rotate(-12deg) scale(1.1)}40%{transform:rotate(12deg) scale(1.2)}60%{transform:rotate(-8deg) scale(1.3)}80%{transform:rotate(8deg) scale(1.15)}}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.conf{position:fixed;top:-12px;width:8px;height:12px;z-index:50;pointer-events:none;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,::before,::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="text-stone-100 font-sans antialiased pb-24 md:pb-12 selection:bg-gold-400 selection:text-jungle-950">
+<body class="text-stone-100 font-sans antialiased pb-28 selection:bg-gold-400 selection:text-jungle-950">
 
-  <!-- CAMADAS DE CENÁRIO 3D NO FUNDO -->
-  <div class="sun-rays"></div>
+<div class="bg"></div><div class="rays"></div>
+<svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="lf" viewBox="0 0 220 180"><path d="M0,0 L210,0 C175,38 140,42 115,28 C135,62 115,92 85,95 C105,122 80,152 45,148 C52,168 25,180 0,175 Z"/><path d="M0,0 C65,45 110,95 145,155" stroke="#185E39" stroke-width="3" fill="none" opacity=".6"/></symbol></svg>
+<div id="leafBack" class="leaf" aria-hidden="true"><svg viewBox="0 0 1440 260" class="w-full h-44 sm:h-60"><path d="M-40,0 C120,160 280,190 420,90 C520,190 710,210 860,110 C1020,210 1240,180 1480,40 L1480,0 Z" fill="#0B3B22"/><ellipse cx="140" cy="40" rx="180" ry="75" transform="rotate(14 140 40)" fill="#115230"/><ellipse cx="1290" cy="45" rx="190" ry="80" transform="rotate(-16 1290 45)" fill="#115230"/></svg></div>
+<div id="leafFront" class="leaf" aria-hidden="true"><svg class="w-32 sm:w-52 h-auto" viewBox="0 0 220 180" fill="#092918"><use href="#lf"/></svg><svg class="w-32 sm:w-52 h-auto -scale-x-100" viewBox="0 0 220 180" fill="#092918"><use href="#lf"/></svg></div>
+<div id="pts" aria-hidden="true"></div>
 
-  <div id="leafBack" class="leaf-layer-back">
-    <svg viewBox="0 0 1440 260" fill="none" class="w-full h-44 sm:h-60 object-cover">
-      <path d="M-40,0 C120,160 280,190 420,90 C520,190 710,210 860,110 C1020,210 1240,180 1480,40 L1480,0 Z" fill="#0B3B22"/>
-      <ellipse cx="140" cy="40" rx="180" ry="75" transform="rotate(14 140 40)" fill="#115230"/>
-      <ellipse cx="1290" cy="45" rx="190" ry="80" transform="rotate(-16 1290 45)" fill="#115230"/>
-    </svg>
-  </div>
+<main class="relative z-10">
+<div class="bg-black/50 border-b border-white/10 text-stone-300 text-center text-xs py-1.5 px-3">Protótipo 3D • <span class="text-gold-400 font-bold">RD Digital</span> para O Espetacular Mundo do Macaco</div>
 
-  <div id="leafFront" class="leaf-layer-front flex justify-between">
-    <svg class="w-36 sm:w-56 h-auto text-[#092918]" viewBox="0 0 220 180" fill="currentColor">
-      <path d="M0,0 L210,0 C175,38 140,42 115,28 C135,62 115,92 85,95 C105,122 80,152 45,148 C52,168 25,180 0,175 Z"/>
-      <path d="M0,0 C65,45 110,95 145,155" stroke="#185E39" stroke-width="3" fill="none" opacity="0.6"/>
-    </svg>
-    <svg class="w-36 sm:w-56 h-auto text-[#092918] transform scale-x-[-1]" viewBox="0 0 220 180" fill="currentColor">
-      <path d="M0,0 L210,0 C175,38 140,42 115,28 C135,62 115,92 85,95 C105,122 80,152 45,148 C52,168 25,180 0,175 Z"/>
-      <path d="M0,0 C65,45 110,95 145,155" stroke="#185E39" stroke-width="3" fill="none" opacity="0.6"/>
-    </svg>
-  </div>
-
-  <div id="particlesContainer"></div>
-
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="relative z-10">
-
-    <!-- Faixa RD Digital -->
-    <div class="bg-black/45 backdrop-blur-md border-b border-white/10 text-stone-300 text-center text-[11px] py-1.5 px-3">
-      Protótipo 3D Exclusivo • <span class="text-gold-400 font-bold">RD Digital</span> para O Espetacular Mundo do Macaco
+<!-- HERO -->
+<section class="pt-6 pb-10 px-5 max-w-lg mx-auto">
+  <div class="flex items-center justify-between mb-8 gap-2">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs font-medium">
+      <span id="stDot" class="w-2 h-2 rounded-full bg-yellow-400"></span><span id="stTxt">Abre hoje às 18:00</span>
     </div>
+    <div class="inline-flex rounded-full bg-black/55 p-1 border border-white/15 text-xs font-bold" role="group" aria-label="Ambiente">
+      <button type="button" id="tFl" class="tbtn px-3 py-1.5 rounded-full text-stone-300" aria-pressed="true" data-tema="floresta">🌴 Selva</button>
+      <button type="button" id="tAq" class="tbtn px-3 py-1.5 rounded-full text-stone-300" aria-pressed="false" data-tema="aquario">🐠 Aquário</button>
+    </div>
+  </div>
 
-    <!-- 1. PRIMEIRA DOBRA IMERSIVA -->
-    <section class="pt-6 pb-10 px-5 max-w-lg mx-auto">
+  <div class="text-center flex flex-col items-center mb-8">
+    <div class="tilt card w-24 h-24 flex items-center justify-center text-5xl mb-5 relative">
+      <span id="emblema" aria-hidden="true">🦍</span>
+      <span class="absolute -bottom-2 px-2.5 py-0.5 rounded-full bg-gold-400 text-jungle-950 text-xs font-extrabold">São Gonçalo</span>
+    </div>
+    <!-- Slogan: use só o que o cliente puder comprovar -->
+    <p class="text-xs font-bold tracking-widest uppercase text-gold-400 mb-1.5">Pizzaria temática</p>
+    <h1 class="font-display text-4xl font-bold text-white leading-[1.1] drop-shadow-[0_4px_18px_rgba(0,0,0,.75)]">O Espetacular Mundo do Macaco</h1>
+    <p id="sub" class="text-stone-200 text-base mt-3 max-w-xs leading-relaxed">Rodízio completo, espetáculos ao vivo na floresta e o aquário gigante no teto.</p>
+  </div>
 
-      <div class="flex items-center justify-between mb-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 border border-white/10 text-xs text-stone-200 font-medium backdrop-blur-md">
-          <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span id="statusTexto">Aberto hoje • Shows</span>
-        </div>
+  <div class="space-y-3.5 mb-8">
+    <a href="#reserva" class="b3 gold w-full py-4 text-base gap-2" data-track="cta_reservar">Reservar minha mesa →</a>
+    <a href="#bau-brinde" class="b3 glass w-full py-3.5 text-sm gap-2" data-track="cta_bau"><span class="w-2 h-2 rounded-full bg-gold-400" aria-hidden="true"></span>Abrir baú de brinde da visita</a>
+  </div>
 
-        <div class="inline-flex rounded-full bg-black/55 p-1 border border-white/15 text-[11px] font-bold backdrop-blur-md">
-          <button type="button" id="btnTemaFloresta" onclick="mudarAmbiente('floresta')"
-            class="px-3 py-1 rounded-full bg-gold-400 text-jungle-950 transition">
-            🌴 Selva
-          </button>
-          <button type="button" id="btnTemaAquario" onclick="mudarAmbiente('aquario')"
-            class="px-3 py-1 rounded-full text-stone-300 hover:text-white transition">
-            🐠 Aquário
-          </button>
-        </div>
+  <nav aria-label="Atalhos" class="card p-3 grid grid-cols-4 gap-2 text-center">
+    <a href="#mapa-selva" class="b3 glass flex-col gap-1 py-3 text-xs"><span class="text-xl" aria-hidden="true">🗺️</span>Setores</a>
+    <a href="#passaporte-kids" class="b3 glass flex-col gap-1 py-3 text-xs"><span class="text-xl" aria-hidden="true">🏆</span>Mascotes</a>
+    <a href="#convite-festa" class="b3 glass flex-col gap-1 py-3 text-xs"><span class="text-xl" aria-hidden="true">🎂</span>Festa</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=O+Espetacular+Mundo+do+Macaco+Sao+Goncalo" target="_blank" rel="noopener" class="b3 glass flex-col gap-1 py-3 text-xs" data-track="rota"><span class="text-xl" aria-hidden="true">📍</span>Rota</a>
+  </nav>
+</section>
+
+<!-- BAÚ -->
+<section id="bau-brinde" class="py-8 px-5 max-w-2xl mx-auto">
+  <div class="tilt card p-6 sm:p-8 text-center">
+    <h2 class="font-display text-3xl font-bold text-white mb-2">Desbloqueie um mimo para sua mesa</h2>
+    <p class="text-stone-300 text-sm max-w-md mx-auto mb-6">Toque no baú para gerar seu código de cortesia. Ele vai junto com a reserva e vale por 7 dias.</p>
+    <div id="bauFechado">
+      <button type="button" id="bauBtn" class="b3 gold mx-auto px-8 py-4 flex-col gap-1 font-display text-base" aria-label="Abrir baú e revelar brinde"><span id="bauIco" class="bau-ico" aria-hidden="true">🎁</span>Revelar meu brinde</button>
+    </div>
+    <div id="bauAberto" hidden class="pop bg-black/40 border border-gold-400/45 rounded-2xl p-5" aria-live="polite">
+      <span class="text-xs font-bold text-emerald-400">Cortesia liberada</span>
+      <h3 id="bPremio" class="font-display text-xl font-bold text-white mt-1 mb-2"></h3>
+      <div id="bCod" class="inline-block px-3.5 py-1 rounded-lg bg-gold-400 text-jungle-950 font-mono text-sm font-extrabold mb-3"></div>
+      <p class="text-sm text-stone-300">Anexado à sua reserva abaixo. <span id="bVal"></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- SETORES -->
+<section id="mapa-selva" class="py-8 px-5 max-w-3xl mx-auto">
+  <h2 class="font-display text-3xl font-bold text-white mb-5">Escolha o setor do salão</h2>
+  <div id="setores" class="grid sm:grid-cols-2 gap-3.5 mb-5"></div>
+  <div id="previewSetorCard" class="card overflow-hidden" style="border-width:2px" aria-live="polite">
+    <div id="pvBg" class="relative min-h-[220px] p-4 flex flex-col justify-between overflow-hidden">
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-1 rounded-full bg-black/60 border border-white/15 text-xs font-bold text-stone-200">🎨 Prévia ilustrativa</span>
+        <span id="pvLot" class="px-2.5 py-1 rounded-full bg-black/60 border border-white/20 text-xs font-bold text-emerald-300"></span>
       </div>
-
-      <div class="text-center flex flex-col items-center mb-8">
-        <div class="tilt-card w-24 h-24 rounded-3xl card-3d flex items-center justify-center text-5xl mb-4 relative">
-          <span id="emblemaEmoji" class="drop-shadow-[0_8px_12px_rgba(0,0,0,0.6)]">🦍</span>
-          <span class="absolute -bottom-2 px-2.5 py-0.5 rounded-full bg-gold-400 text-jungle-950 text-[9px] font-extrabold uppercase tracking-wider shadow">
-            São Gonçalo
-          </span>
-        </div>
-
-        <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-gold-400 mt-1 mb-1.5">
-          A Maior Pizzaria Temática do RJ
-        </span>
-
-        <h1 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.1] drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]">
-          O Espetacular Mundo do Macaco
-        </h1>
-
-        <p id="subtituloAmbiente" class="text-stone-300 text-sm mt-2.5 max-w-xs leading-relaxed">
-          Rodízio completo, espetáculos ao vivo na floresta e o aquário gigante no teto.
-        </p>
+      <div id="pvArte" class="relative text-center animate-swim py-3"></div>
+      <div></div>
+    </div>
+    <div class="p-5 sm:p-6 bg-black/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold text-gold-400">Setor selecionado</span>
+        <h3 id="pvTitulo" class="font-display text-2xl font-bold text-white"></h3>
+        <p id="pvDesc" class="text-sm text-stone-300 mt-1 max-w-md leading-relaxed"></p>
+        <ul id="pvTags" class="flex flex-wrap gap-1.5 mt-3"></ul>
       </div>
+      <a href="#reserva" class="b3 gold shrink-0 px-6 py-3.5 text-sm" data-track="reservar_setor">Reservar neste setor →</a>
+    </div>
+  </div>
+</section>
 
-      <div class="space-y-3.5 mb-8">
-        <a href="#reserva"
-          class="btn-3d-gold w-full font-modern font-extrabold text-base py-4 rounded-2xl flex items-center justify-center gap-2">
-          <span>Reservar Minha Mesa</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
-        </a>
-
-        <a href="#bau-brinde"
-          class="btn-3d-glass w-full text-white font-modern font-bold text-sm py-3.5 rounded-2xl flex items-center justify-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-          <span>Abrir Baú de Brinde da Visita</span>
-        </a>
+<!-- PASSAPORTE -->
+<section id="passaporte-kids" class="py-8 px-5 max-w-3xl mx-auto">
+  <div class="card p-6 sm:p-8">
+    <h2 class="font-display text-3xl font-bold text-white mb-2">Passaporte de Mascotinhos</h2>
+    <p class="text-sm text-stone-300 mb-6 leading-relaxed">O responsável registra o nome da criança na reserva para ativar o álbum e liberar um mascotinho a cada visita.</p>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <form id="passForm" class="space-y-3">
+        <label class="sr-only" for="kidNome">Nome da criança</label>
+        <input class="in" type="text" id="kidNome" required maxlength="40" autocomplete="off" placeholder="Nome da criança (cadastro pelo responsável)">
+        <label class="sr-only" for="kidMascote">Mascote</label>
+        <select class="in" id="kidMascote"></select>
+        <button type="submit" class="b3 emerald w-full py-3.5 text-sm">Vincular mascotinho à reserva</button>
+        <div id="passOk" hidden role="status" class="text-center text-sm font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/40 rounded-xl py-2.5 px-3">✓ Passaporte vinculado à sua reserva!</div>
+      </form>
+      <div class="tilt bg-black/45 border border-gold-400/40 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4"><span class="text-xs font-bold text-stone-300">Passaporte digital</span><span id="pCod" class="text-sm font-mono font-bold text-gold-400">#COL-0000</span></div>
+        <div class="flex items-center gap-3.5 mb-4">
+          <div id="pAvatar" class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-2xl" aria-hidden="true">🦍</div>
+          <div><strong id="pNome" class="font-display text-lg text-white block">Nome da Criança</strong><span id="pMasc" class="text-sm text-gold-300 font-semibold"></span></div>
+        </div>
+        <div id="slots" class="grid grid-cols-4 gap-2 text-center pt-3 border-t border-white/10"></div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="tilt-card card-3d rounded-3xl p-3">
-        <div class="grid grid-cols-4 gap-2 text-center">
+<!-- PREÇOS -->
+<section class="py-4 px-5 max-w-3xl mx-auto">
+  <div class="card p-5 sm:p-6">
+    <div class="flex items-center justify-between mb-3"><h2 class="text-sm font-bold text-gold-400">Informações do rodízio</h2><span class="text-xs text-stone-300">Valores demonstrativos</span></div>
+    <div id="precos" class="grid grid-cols-3 gap-2.5 text-center"></div>
+  </div>
+</section>
 
-          <a href="#mapa-selva" class="btn-3d-glass rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5">
-            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
-            </svg>
-            <span class="text-[11px] font-semibold text-stone-200">Setores</span>
-          </a>
-
-          <a href="#passaporte-kids" class="btn-3d-glass rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5">
-            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
-            </svg>
-            <span class="text-[11px] font-semibold text-stone-200">Mascotes</span>
-          </a>
-
-          <a href="#convite-festa" class="btn-3d-glass rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5">
-            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.87c1.355 0 2.697.055 4.024.165C17.155 8.51 18 9.473 18 10.608v2.513m-3-4.87v-1.5m-6 1.5v-1.5m12 9.75l-1.5.75a3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0L3 16.5m15-3.38a48.474 48.474 0 00-6-.37c-2.032 0-4.034.125-6 .37m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.17c0 .62-.504 1.124-1.125 1.124H4.125A1.125 1.125 0 013 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 016 13.12M12.265 3.11a.375.375 0 11-.53 0L12 2.845l.265.265zm-3 0a.375.375 0 11-.53 0L9 2.845l.265.265zm6 0a.375.375 0 11-.53 0L15 2.845l.265.265z" />
-            </svg>
-            <span class="text-[11px] font-semibold text-stone-200">Festa</span>
-          </a>
-
-          <a href="https://www.google.com/maps/search/?api=1&query=O+Espetacular+Mundo+do+Macaco+Sao+Goncalo" target="_blank" class="btn-3d-glass rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5">
-            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-            </svg>
-            <span class="text-[11px] font-semibold text-stone-200">Rota</span>
-          </a>
-
-        </div>
+<!-- RESERVA -->
+<section id="reserva" class="py-8 px-5 max-w-3xl mx-auto space-y-6">
+  <div class="card p-6 sm:p-8">
+    <h2 class="font-display text-3xl font-bold text-white mb-6">Solicitar reserva</h2>
+    <form id="resForm" class="space-y-4">
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div><label class="block text-sm text-stone-200 mb-1" for="resNome">Responsável</label><input class="in" type="text" id="resNome" required autocomplete="name" placeholder="Seu nome"></div>
+        <div><label class="block text-sm text-stone-200 mb-1" for="resData">Data</label><input class="in" type="date" id="resData" required></div>
       </div>
-    </section>
-
-    <!-- 2. BAÚ DE BRINDE 3D -->
-    <section id="bau-brinde" class="py-8 px-5 max-w-2xl mx-auto">
-      <div class="tilt-card card-3d rounded-3xl p-6 sm:p-8 text-center">
-        <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-gold-400 block mb-2">
-          Presente Exclusivo da Selva
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-          Desbloqueie um mimo para sua mesa
-        </h2>
-        <p class="text-stone-300 text-xs sm:text-sm max-w-md mx-auto mb-6">
-          Toque no botão 3D abaixo para gerar seu código de cortesia antes de finalizar sua reserva.
-        </p>
-
-        <div id="bauFechadoBox">
-          <button type="button" onclick="abrirBauSurpresa()"
-            class="btn-3d-gold w-full sm:w-auto px-8 py-4 rounded-2xl font-display font-bold text-base tracking-wide">
-            🎁 Revelar Meu Brinde Agora
-          </button>
-        </div>
-
-        <div id="bauAbertoBox" class="hidden bg-black/40 border border-gold-400/45 rounded-2xl p-5">
-          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400 block">Cortesia Liberada</span>
-          <h3 id="premioTitulo" class="font-display text-xl font-bold text-white mt-1 mb-2">
-            Foto VIP Impressa com o Mascote
-          </h3>
-          <div class="inline-block px-3.5 py-1 rounded-lg bg-gold-400 text-jungle-950 font-mono text-xs font-extrabold mb-3" id="premioCodigo">
-            #MACACO-8421
-          </div>
-          <p class="text-xs text-stone-300">
-            Código anexado automaticamente à sua reserva abaixo.
-          </p>
-        </div>
+      <div><span class="block text-sm text-stone-200 mb-1">Horário</span><div id="horas" class="grid grid-cols-3 gap-2.5" role="group" aria-label="Horário"></div></div>
+      <div><label class="block text-sm text-stone-200 mb-1" for="resSetor">Setor</label><select class="in" id="resSetor"></select></div>
+      <div id="extras" hidden class="space-y-1.5 bg-emerald-500/15 border border-emerald-400/40 rounded-xl p-3.5 text-sm text-emerald-300"><div id="exBrinde" class="font-bold"></div><div id="exPass"></div></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="block text-sm text-stone-200 mb-1" for="resAdultos">Adultos</label><input class="in" type="number" inputmode="numeric" id="resAdultos" min="1" max="30" value="2" required></div>
+        <div><label class="block text-sm text-stone-200 mb-1" for="resCriancas">Crianças</label><input class="in" type="number" inputmode="numeric" id="resCriancas" min="0" max="30" value="2" required></div>
       </div>
-    </section>
+      <button type="submit" class="b3 gold w-full py-4 text-base font-display">Confirmar reserva no WhatsApp</button>
+    </form>
+  </div>
 
-    <!-- 3. SETORES DA SELVA + PAINEL DEMONSTRATIVO INTERATIVO -->
-    <section id="mapa-selva" class="py-8 px-5 max-w-3xl mx-auto">
-      <div class="mb-5">
-        <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-gold-400 block">Mapa Imersivo</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-          Toque para explorar os setores do salão
-        </h2>
+  <div id="convite-festa" class="grid sm:grid-cols-2 gap-4">
+    <div class="card p-6 space-y-3">
+      <span class="text-xs font-bold text-gold-400">Aniversariantes</span>
+      <h3 class="font-display text-xl font-bold text-white">Convite aos amigos</h3>
+      <label class="sr-only" for="convNome">Nome do aniversariante</label><input class="in" type="text" id="convNome" placeholder="Nome do(a) aniversariante">
+      <label class="sr-only" for="convData">Data da festa</label><input class="in" type="date" id="convData">
+      <button type="button" id="convBtn" class="b3 glass w-full py-3 text-sm">Compartilhar convite</button>
+    </div>
+    <div class="card p-6 flex flex-col justify-between">
+      <div><span class="text-xs font-bold text-aqua-400">Já estou na mesa</span><h3 class="font-display text-xl font-bold text-white mt-1">Atalhos no salão</h3><p class="text-sm text-stone-300 mt-1">Ações rápidas durante o jantar.</p></div>
+      <div class="space-y-2.5 mt-4">
+        <a href="https://wa.me/5521975234444?text=Ol%C3%A1!%20J%C3%A1%20estamos%20na%20mesa%20e%20queremos%20solicitar%20o%20Parab%C3%A9ns%20dos%20Personagens!" target="_blank" rel="noopener" class="b3 glass w-full py-3 text-sm" data-track="parabens_mesa">Chamar parabéns na mesa</a>
+        <a href="https://www.google.com/search?q=O+Espetacular+Mundo+do+Macaco+Sao+Goncalo" target="_blank" rel="noopener" class="b3 glass w-full py-3 text-sm text-gold-400" data-track="avaliar_google">Avaliar no Google</a>
       </div>
-
-      <div class="grid sm:grid-cols-2 gap-3.5 mb-5">
-        <button type="button" onclick="selecionarSetor('aquario', this)"
-          class="setor-btn setor-ativo card-3d text-left p-5 rounded-2xl border border-white/15">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-display font-bold text-lg text-white">Debaixo do Aquário</span>
-            <span class="text-[10px] font-bold text-aqua-400 uppercase px-2 py-0.5 rounded-full bg-aqua-400/15">Destaque</span>
-          </div>
-          <p class="text-xs text-stone-300 leading-relaxed">Mesas sob o teto panorâmico com peixes nadando acima do salão.</p>
-        </button>
-
-        <button type="button" onclick="selecionarSetor('palco', this)"
-          class="setor-btn card-3d text-left p-5 rounded-2xl border border-white/15">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-display font-bold text-lg text-white">Frente ao Palco</span>
-            <span class="text-[10px] font-bold text-gold-400 uppercase px-2 py-0.5 rounded-full bg-gold-400/15">Show</span>
-          </div>
-          <p class="text-xs text-stone-300 leading-relaxed">Visão privilegiada dos espetáculos e interação com os personagens.</p>
-        </button>
-
-        <button type="button" onclick="selecionarSetor('kids', this)"
-          class="setor-btn card-3d text-left p-5 rounded-2xl border border-white/15">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-display font-bold text-lg text-white">Perto do Espaço Kids</span>
-            <span class="text-[10px] font-bold text-emerald-400 uppercase px-2 py-0.5 rounded-full bg-emerald-400/15">Família</span>
-          </div>
-          <p class="text-xs text-stone-300 leading-relaxed">Praticidade para acompanhar as crianças com os monitores.</p>
-        </button>
-
-        <button type="button" onclick="selecionarSetor('floresta', this)"
-          class="setor-btn card-3d text-left p-5 rounded-2xl border border-white/15">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-display font-bold text-lg text-white">Salão Central Floresta</span>
-            <span class="text-[10px] font-bold text-stone-300 uppercase px-2 py-0.5 rounded-full bg-white/10">Grupos</span>
-          </div>
-          <p class="text-xs text-stone-300 leading-relaxed">Mesas amplas entre os animais gigantes para grupos e aniversários.</p>
-        </button>
-      </div>
-
-      <!-- PAINEL DEMONSTRATIVO DO SETOR SELECIONADO -->
-      <div id="previewSetorCard" class="card-3d rounded-3xl overflow-hidden border-2 border-gold-400/50 transition-all duration-300">
-        <div id="previewCenarioBg" class="relative min-h-[220px] sm:min-h-[245px] w-full bg-gradient-to-b from-[#073B57] via-[#0B5A7A] to-[#041D2B] flex flex-col justify-between p-4 overflow-hidden">
-
-          <div class="w-full flex flex-wrap items-center justify-between gap-2 z-10">
-            <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-bold text-stone-200">
-              📸 Prévia • Foto Real do Setor
-            </span>
-            <span id="previewLotacao" class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300">
-              ● Alta procura hoje
-            </span>
-          </div>
-
-          <div id="previewCenaArte" class="text-center animate-swim my-auto py-3">
-            <div class="text-5xl sm:text-6xl mb-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">🐠🦈🐡</div>
-            <div class="inline-block px-4 py-1 rounded-full bg-black/35 border border-white/20 text-[11px] font-bold text-aqua-400">
-              Teto Panorâmico com Aquário Gigante
-            </div>
-          </div>
-
-          <div class="h-1"></div>
-        </div>
-
-        <div class="p-5 sm:p-6 bg-black/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400 block">Setor Selecionado</span>
-            <h3 id="previewSetorTitulo" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
-              Debaixo do Aquário Gigante
-            </h3>
-            <p id="previewSetorDesc" class="text-xs text-stone-300 mt-1 max-w-md leading-relaxed">
-              Experiência única no Rio de Janeiro: jante observando peixes nadando bem acima da sua mesa. Ideal para fotos incríveis com as crianças.
-            </p>
-            <div id="previewSetorTags" class="flex flex-wrap gap-1.5 mt-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-stone-200">✓ Vista para o Aquário</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-stone-200">✓ Ponto Instagramável</span>
-            </div>
-          </div>
-
-          <a href="#reserva"
-            class="btn-3d-gold shrink-0 px-6 py-3.5 rounded-2xl font-display font-bold text-sm text-center">
-            Reservar neste Setor →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PASSAPORTE COLECIONADOR -->
-    <section id="passaporte-kids" class="py-8 px-5 max-w-3xl mx-auto">
-      <div class="card-3d rounded-3xl p-6 sm:p-8">
-        <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-emerald-400 block mb-1">
-          Clube Colecionável • Cadastro pelo Responsável
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-          Passaporte de Mascotinhos
-        </h2>
-        <p class="text-xs sm:text-sm text-zinc-300 mb-6 leading-relaxed">
-          O pai, mãe ou responsável registra o nome da criança na reserva para ativar o álbum colecionador e liberar os mascotinhos a cada visita.
-        </p>
-
-        <div class="grid md:grid-cols-2 gap-6 items-center">
-          <form onsubmit="salvarPassaporte(event)" class="space-y-3">
-            <input type="text" id="kidNome" oninput="atualizarPreviewMascote()" required placeholder="Nome da criança (cadastrado pelos pais)"
-              class="w-full px-4 py-3.5 rounded-xl bg-black/45 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400" />
-
-            <select id="kidMascote" onchange="atualizarPreviewMascote()"
-              class="w-full px-4 py-3.5 rounded-xl bg-jungle-950 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400">
-              <option value="0">🦍 Gorila Rei — Edição #01</option>
-              <option value="1">🐠 Tubarão do Aquário — Edição #02</option>
-              <option value="2">🦁 Leão do Palco — Edição #03</option>
-              <option value="3">🦜 Arara da Selva — Edição #04</option>
-            </select>
-
-            <button type="submit"
-              class="btn-3d-emerald w-full font-modern font-extrabold py-3.5 rounded-xl text-xs sm:text-sm">
-              Vincular Mascotinho à Reserva
-            </button>
-
-            <div id="feedbackPassaporte" class="hidden text-center text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/40 rounded-xl py-2.5 px-3">
-              ✓ Passaporte vinculado à sua reserva!
-            </div>
-          </form>
-
-          <!-- Cartão 3D do Passaporte -->
-          <div class="tilt-card bg-black/45 border border-gold-400/40 rounded-2xl p-5 shadow-xl">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-stone-400">Passaporte Digital</span>
-              <span id="passaporteCodigo" class="text-xs font-mono font-bold text-gold-400">#COL-2026</span>
-            </div>
-            <div class="flex items-center gap-3.5 mb-4">
-              <div id="passaporteAvatar" class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-2xl transition-all">
-                🦍
-              </div>
-              <div>
-                <strong id="passaporteNomeDisplay" class="font-display text-lg text-white block">Nome da Criança</strong>
-                <span id="passaporteMascoteDisplay" class="text-xs text-gold-300 font-semibold">🦍 Gorila Rei — Edição #01</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2 text-center pt-3 border-t border-white/10 text-xs">
-              <button type="button" onclick="escolherSlotDireto(0)" id="slotMascote0"
-                class="slot-mascote-ativo p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
-                🦍<span class="block text-[9px] mt-0.5">#01</span>
-              </button>
-              <button type="button" onclick="escolherSlotDireto(1)" id="slotMascote1"
-                class="p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
-                🐠<span class="block text-[9px] mt-0.5">#02</span>
-              </button>
-              <button type="button" onclick="escolherSlotDireto(2)" id="slotMascote2"
-                class="p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
-                🦁<span class="block text-[9px] mt-0.5">#03</span>
-              </button>
-              <button type="button" onclick="escolherSlotDireto(3)" id="slotMascote3"
-                class="p-2 rounded-xl bg-white/[0.04] border border-white/10 text-stone-300 transition">
-                🦜<span class="block text-[9px] mt-0.5">#04</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAIXA RÁPIDA DE INFORMAÇÕES (EDITÁVEL PELO CLIENTE) -->
-    <section class="py-4 px-5 max-w-3xl mx-auto">
-      <div class="card-3d rounded-3xl p-5 sm:p-6">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">Informações do Rodízio</span>
-          <span class="text-[10px] text-stone-400">Valores demonstrativos</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="bg-black/40 border border-white/10 rounded-2xl p-3">
-            <span class="block text-[10px] text-stone-400">Ter a Qui</span>
-            <strong class="font-display text-base sm:text-lg text-white">R$ 79,90</strong>
-            <span class="block text-[9px] text-emerald-400">Rodízio Completo</span>
-          </div>
-          <div class="bg-black/40 border border-white/10 rounded-2xl p-3">
-            <span class="block text-[10px] text-stone-400">Sex a Dom</span>
-            <strong class="font-display text-base sm:text-lg text-gold-400">R$ 89,90</strong>
-            <span class="block text-[9px] text-gold-300">Com Shows Extras</span>
-          </div>
-          <div class="bg-black/40 border border-white/10 rounded-2xl p-3">
-            <span class="block text-[10px] text-stone-400">Crianças</span>
-            <strong class="font-display text-base sm:text-lg text-aqua-400">Grátis</strong>
-            <span class="block text-[9px] text-stone-300">Até 4 anos</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. RESERVA 3D + CONVITE & MODO MESA -->
-    <section id="reserva" class="py-8 px-5 max-w-3xl mx-auto space-y-6">
-      <div class="card-3d rounded-3xl p-6 sm:p-8">
-        <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-gold-400 block mb-1">Reserva 1-Toque</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-6">
-          Finalizar Solicitação
-        </h2>
-
-        <form onsubmit="enviarReserva(event)" class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-3">
-            <input type="text" id="resNome" required placeholder="Nome do Responsável"
-              class="w-full px-4 py-3.5 rounded-xl bg-black/45 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400" />
-            <input type="date" id="resData" required
-              class="w-full px-4 py-3.5 rounded-xl bg-black/45 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400" />
-          </div>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" onclick="selecionarHora('19:00', this)"
-              class="hora-btn btn-3d-glass py-3 rounded-xl text-xs font-semibold text-stone-200">
-              19:00
-            </button>
-            <button type="button" onclick="selecionarHora('20:30', this)"
-              class="hora-btn hora-ativa btn-3d-glass py-3 rounded-xl text-xs font-semibold text-stone-200">
-              20:30
-            </button>
-            <button type="button" onclick="selecionarHora('21:30', this)"
-              class="hora-btn btn-3d-glass py-3 rounded-xl text-xs font-semibold text-stone-200">
-              21:30
-            </button>
-          </div>
-          <input type="hidden" id="resHora" value="20:30" />
-
-          <input type="text" id="resSetor" value="Debaixo do Aquário Gigante" readonly
-            class="w-full px-4 py-3 rounded-xl bg-black/40 border border-gold-400/35 text-gold-400 font-semibold text-xs sm:text-sm focus:outline-none" />
-
-          <div id="resExtrasBox" class="hidden space-y-1.5 bg-emerald-500/15 border border-emerald-400/40 rounded-xl p-3.5 text-xs text-emerald-300">
-            <div id="resBrindeLinha" class="hidden font-bold"></div>
-            <div id="resPassaporteLinha" class="hidden"></div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] text-stone-300 mb-1">Adultos</label>
-              <input type="number" id="resAdultos" min="1" value="2" required
-                class="w-full px-4 py-3 rounded-xl bg-black/45 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-stone-300 mb-1">Crianças</label>
-              <input type="number" id="resCriancas" min="0" value="2" required
-                class="w-full px-4 py-3 rounded-xl bg-black/45 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-400" />
-            </div>
-          </div>
-
-          <button type="submit"
-            class="btn-3d-gold w-full font-display font-bold py-4 rounded-2xl text-base">
-            Confirmar Reserva no WhatsApp
-          </button>
-        </form>
-      </div>
-
-      <!-- Convite & Modo Mesa -->
-      <div id="convite-festa" class="grid sm:grid-cols-2 gap-4">
-        <div class="card-3d rounded-3xl p-6 space-y-3">
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400 block">Aniversariantes</span>
-          <h3 class="font-display text-lg font-bold text-white">Convite Viral aos Amigos</h3>
-          <input type="text" id="convNome" placeholder="Nome do(a) Aniversariante"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-white text-xs focus:outline-none focus:border-gold-400" />
-          <input type="date" id="convData"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-white text-xs focus:outline-none focus:border-gold-400" />
-          <button type="button" onclick="compartilharConviteConvidados()"
-            class="btn-3d-glass w-full text-white font-bold py-3 rounded-xl text-xs">
-            Compartilhar Convite
-          </button>
-        </div>
-
-        <div class="card-3d rounded-3xl p-6 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-aqua-400 block">Já estou na mesa</span>
-            <h3 class="font-display text-lg font-bold text-white mt-1">Atalhos no Salão</h3>
-            <p class="text-xs text-stone-300 mt-1">Ações rápidas durante o jantar.</p>
-          </div>
-          <div class="space-y-2.5 mt-4">
-            <a href="https://wa.me/5521975234444?text=Ol%C3%A1!%20J%C3%A1%20estamos%20na%20mesa%20e%20queremos%20solicitar%20o%20Parab%C3%A9ns%20dos%20Personagens!" target="_blank"
-              class="btn-3d-glass block w-full text-center py-3 rounded-xl text-xs font-bold text-white">
-              Chamar Parabéns na Mesa
-            </a>
-            <a href="https://www.google.com/search?q=O+Espetacular+Mundo+do+Macaco+Sao+Goncalo" target="_blank"
-              class="btn-3d-glass block w-full text-center py-3 rounded-xl text-xs font-bold text-gold-400">
-              Avaliar 5 Estrelas no Google
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="py-10 px-5 text-center text-stone-400 text-xs">
-      <p class="text-white font-semibold mb-1">O Espetacular Mundo do Macaco • São Gonçalo, RJ</p>
-      <p>Protótipo 3D desenvolvido por <span class="text-gold-400 font-bold">RD Digital</span></p>
-    </footer>
-
-    <!-- Botão Flutuante Rápido: Alternar Selva / Aquário -->
-    <button type="button" onclick="alternarAmbienteRapido()"
-      class="fixed bottom-4 right-4 z-30 btn-3d-glass px-4 py-2.5 rounded-full flex items-center gap-2 text-xs font-bold text-white backdrop-blur-xl border border-gold-400/40 shadow-2xl">
-      <span id="fabAmbienteIcone">🐠</span>
-      <span id="fabAmbienteTexto">Ver Modo Aquário</span>
-    </button>
-  </main>
-
-  <script>
-    const WHATSAPP_OFICIAL = "5521975234444";
-    let brindeAtual = "";
-    let passaporteAtual = "";
-
-    const MASCOTES_LISTA = [
-      { emoji: "🦍", titulo: "🦍 Gorila Rei — Edição #01" },
-      { emoji: "🐠", titulo: "🐠 Tubarão do Aquário — Edição #02" },
-      { emoji: "🦁", titulo: "🦁 Leão do Palco — Edição #03" },
-      { emoji: "🦜", titulo: "🦜 Arara da Selva — Edição #04" }
-    ];
-
-    const SETORES_INFO = {
-      aquario: {
-        nome: "Debaixo do Aquário Gigante",
-        bg: "from-[#073B57] via-[#0B5A7A] to-[#041D2B]",
-        emojis: "🐠🦈🐡",
-        badge: "Teto Panorâmico com Aquário Gigante",
-        badgeCor: "text-aqua-400",
-        lotacao: "● Alta procura hoje",
-        desc: "Experiência única no Rio de Janeiro: jante observando peixes nadando bem acima da sua mesa. Ideal para fotos incríveis com as crianças.",
-        tags: ["✓ Vista para o Aquário", "✓ Ponto Instagramável", "✓ Climatizado"]
-      },
-      palco: {
-        nome: "Frente ao Palco dos Shows",
-        bg: "from-[#4A2508] via-[#783E0E] to-[#1C0E03]",
-        emojis: "🦍🎭✨",
-        badge: "Espetáculos ao Vivo & Personagens",
-        badgeCor: "text-gold-300",
-        lotacao: "● Últimas mesas VIP",
-        desc: "Visão frontal das apresentações musicais e interação máxima com os personagens vivos passando pelas mesas.",
-        tags: ["✓ Frente ao Palco", "✓ Interação com Personagens", "✓ Energia Total"]
-      },
-      kids: {
-        nome: "Perto do Espaço Kids",
-        bg: "from-[#0A3D24] via-[#12613A] to-[#051F12]",
-        emojis: "🧸🎪🎈",
-        badge: "Área Monitorada para os Pequenos",
-        badgeCor: "text-emerald-300",
-        lotacao: "● Disponível hoje",
-        desc: "Localização estratégica para os pais saborearem o rodízio tranquilos enquanto acompanham as crianças brincando com monitores.",
-        tags: ["✓ Visão do Espaço Kids", "✓ Conforto para Pais", "✓ Cadeirão Bebê"]
-      },
-      floresta: {
-        nome: "Salão Central (Grupos & Festas)",
-        bg: "from-[#1A3818] via-[#2B5927] to-[#0B1A0A]",
-        emojis: "🌴🦁🎂",
-        badge: "Cenário Floresta & Animais Gigantes",
-        badgeCor: "text-amber-300",
-        lotacao: "● Ideal para Aniversários",
-        desc: "Mesas amplas cercadas pela decoração de floresta e animais em tamanho gigante — perfeito para reunir família e convidados.",
-        tags: ["✓ Mesas para Grupos", "✓ Cenário de Selva", "✓ Parabéns Animado"]
-      }
-    };
-
-    (function travarDatasPassadas() {
-      const hoje = new Date().toISOString().split("T")[0];
-      const campoRes = document.getElementById("resData");
-      const campoConv = document.getElementById("convData");
-      if (campoRes) campoRes.min = hoje;
-      if (campoConv) campoConv.min = hoje;
-    })();
-
-    function selecionarSetor(chave, btn) {
-      document.querySelectorAll(".setor-btn").forEach(b => b.classList.remove("setor-ativo"));
-      btn.classList.add("setor-ativo");
-
-      const info = SETORES_INFO[chave];
-      document.getElementById("resSetor").value = info.nome;
-      document.getElementById("previewSetorTitulo").textContent = info.nome;
-      document.getElementById("previewSetorDesc").textContent = info.desc;
-      document.getElementById("previewLotacao").textContent = info.lotacao;
-
-      const bgDiv = document.getElementById("previewCenarioBg");
-      bgDiv.className = `relative min-h-[220px] sm:min-h-[245px] w-full bg-gradient-to-b ${info.bg} flex flex-col justify-between p-4 overflow-hidden transition-all duration-500`;
-
-      document.getElementById("previewCenaArte").innerHTML = `
-        <div class="text-5xl sm:text-6xl mb-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">${info.emojis}</div>
-        <div class="inline-block px-4 py-1 rounded-full bg-black/35 border border-white/20 text-[11px] font-bold ${info.badgeCor}">
-          ${info.badge}
-        </div>
-      `;
-
-      document.getElementById("previewSetorTags").innerHTML = info.tags
-        .map(t => `<span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-stone-200">${t}</span>`)
-        .join("");
-    }
-
-    function atualizarPreviewMascote() {
-      const idx = parseInt(document.getElementById("kidMascote").value, 10) || 0;
-      const item = MASCOTES_LISTA[idx];
-      const nomeDigitado = document.getElementById("kidNome").value.trim();
-
-      document.getElementById("passaporteAvatar").textContent = item.emoji;
-      document.getElementById("passaporteMascoteDisplay").textContent = item.titulo;
-      document.getElementById("passaporteNomeDisplay").textContent = nomeDigitado || "Nome da Criança";
-
-      for (let i = 0; i < 4; i++) {
-        const slot = document.getElementById("slotMascote" + i);
-        if (i === idx) {
-          slot.classList.add("slot-mascote-ativo");
-        } else {
-          slot.classList.remove("slot-mascote-ativo");
-        }
-      }
-    }
-
-    function escolherSlotDireto(idx) {
-      document.getElementById("kidMascote").value = String(idx);
-      atualizarPreviewMascote();
-    }
-
-    function salvarPassaporte(e) {
-      e.preventDefault();
-      const nome = document.getElementById("kidNome").value.trim();
-      const idx = parseInt(document.getElementById("kidMascote").value, 10) || 0;
-      const item = MASCOTES_LISTA[idx];
-      const codigo = "#COL-" + Math.floor(1000 + Math.random() * 9000);
-
-      atualizarPreviewMascote();
-      document.getElementById("passaporteCodigo").textContent = codigo;
-
-      passaporteAtual = `${nome} (${codigo}) • ${item.titulo}`;
-      localStorage.setItem("macaco_passaporte_v63", JSON.stringify({ nome, idx, codigo }));
-      atualizarResumoExtras();
-
-      const fb = document.getElementById("feedbackPassaporte");
-      if (fb) {
-        fb.classList.remove("hidden");
-        setTimeout(() => fb.classList.add("hidden"), 4000);
-      }
-    }
-
-    (function carregarPassaporte() {
-      const salvo = localStorage.getItem("macaco_passaporte_v63");
-      if (salvo) {
-        const d = JSON.parse(salvo);
-        document.getElementById("kidNome").value = d.nome;
-        document.getElementById("kidMascote").value = String(d.idx);
-        document.getElementById("passaporteCodigo").textContent = d.codigo;
-        atualizarPreviewMascote();
-        const item = MASCOTES_LISTA[d.idx];
-        passaporteAtual = `${d.nome} (${d.codigo}) • ${item.titulo}`;
-        atualizarResumoExtras();
-      }
-    })();
-
-    (function criarParticulas() {
-      const container = document.getElementById("particlesContainer");
-      for (let i = 0; i < 18; i++) {
-        const p = document.createElement("div");
-        p.className = "particle";
-        const size = Math.random() * 4 + 2;
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-        p.style.left = `${Math.random() * 100}%`;
-        p.style.animationDuration = `${Math.random() * 8 + 7}s`;
-        p.style.animationDelay = `${Math.random() * 6}s`;
-        container.appendChild(p);
-      }
-    })();
-
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY;
-      const front = document.getElementById("leafFront");
-      const back = document.getElementById("leafBack");
-      if (front) front.style.transform = `translateY(${y * -0.18}px) scale(${1 + y * 0.0002})`;
-      if (back) back.style.transform = `translateY(${y * -0.07}px)`;
-    }, { passive: true });
-
-    document.querySelectorAll(".tilt-card").forEach(card => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "perspective(700px) rotateY(0deg) rotateX(0deg)";
-      });
-    });
-
-    (function atualizarStatus() {
-      const hora = new Date().getHours();
-      const dot = document.getElementById("statusDot");
-      const texto = document.getElementById("statusTexto");
-      if (hora >= 18 && hora <= 23) {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
-        texto.textContent = "Aberto agora • Shows";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-gold-400";
-        texto.textContent = "Abre hoje às 18:00";
-      }
-    })();
-
-    function mudarAmbiente(modo) {
-      const body = document.body;
-      const btnF = document.getElementById("btnTemaFloresta");
-      const btnA = document.getElementById("btnTemaAquario");
-      const emoji = document.getElementById("emblemaEmoji");
-      const sub = document.getElementById("subtituloAmbiente");
-      const fabIcone = document.getElementById("fabAmbienteIcone");
-      const fabTexto = document.getElementById("fabAmbienteTexto");
-
-      if (modo === "aquario") {
-        body.classList.add("tema-aquario");
-        btnA.className = "px-3 py-1 rounded-full bg-aqua-400 text-jungle-950 transition";
-        btnF.className = "px-3 py-1 rounded-full text-stone-300 hover:text-white transition";
-        emoji.textContent = "🐠";
-        sub.textContent = "Modo Aquário: jante sob o teto panorâmico cheio de vida marinha.";
-        if (fabIcone) fabIcone.textContent = "🌴";
-        if (fabTexto) fabTexto.textContent = "Ver Modo Selva";
-      } else {
-        body.classList.remove("tema-aquario");
-        btnF.className = "px-3 py-1 rounded-full bg-gold-400 text-jungle-950 transition";
-        btnA.className = "px-3 py-1 rounded-full text-stone-300 hover:text-white transition";
-        emoji.textContent = "🦍";
-        sub.textContent = "Rodízio completo, espetáculos ao vivo na floresta e o aquário gigante no teto.";
-        if (fabIcone) fabIcone.textContent = "🐠";
-        if (fabTexto) fabTexto.textContent = "Ver Modo Aquário";
-      }
-    }
-
-    function alternarAmbienteRapido() {
-      const emAquario = document.body.classList.contains("tema-aquario");
-      mudarAmbiente(emAquario ? "floresta" : "aquario");
-    }
-
-    function abrirBauSurpresa() {
-      const premios = [
-        "Foto VIP Impressa com o Mascote",
-        "Sobremesa Especial da Casa na Mesa",
-        "Selo Duplo no Passaporte Colecionador",
-        "Prioridade no Setor Escolhido"
-      ];
-      const sorteado = premios[Math.floor(Math.random() * premios.length)];
-      const codigo = "#MACACO-" + Math.floor(1000 + Math.random() * 9000);
-
-      document.getElementById("premioTitulo").textContent = sorteado;
-      document.getElementById("premioCodigo").textContent = codigo;
-      document.getElementById("bauFechadoBox").classList.add("hidden");
-      document.getElementById("bauAbertoBox").classList.remove("hidden");
-
-      brindeAtual = `${sorteado} (${codigo})`;
-      atualizarResumoExtras();
-    }
-
-    function selecionarHora(horaTexto, btn) {
-      document.querySelectorAll(".hora-btn").forEach(b => b.classList.remove("hora-ativa"));
-      btn.classList.add("hora-ativa");
-      document.getElementById("resHora").value = horaTexto;
-    }
-
-    function atualizarResumoExtras() {
-      const box = document.getElementById("resExtrasBox");
-      const lBrinde = document.getElementById("resBrindeLinha");
-      const lPass = document.getElementById("resPassaporteLinha");
-
-      if (brindeAtual || passaporteAtual) box.classList.remove("hidden");
-      if (brindeAtual) {
-        lBrinde.classList.remove("hidden");
-        lBrinde.textContent = "Cortesia: " + brindeAtual;
-      }
-      if (passaporteAtual) {
-        lPass.classList.remove("hidden");
-        lPass.textContent = "Passaporte: " + passaporteAtual;
-      }
-    }
-
-    function formatarDataBR(iso) {
-      if (!iso) return "";
-      const [ano, mes, dia] = iso.split("-");
-      return `${dia}/${mes}/${ano}`;
-    }
-
-    function compartilharConviteConvidados() {
-      const nome = document.getElementById("convNome").value.trim() || "meu aniversário";
-      const data = formatarDataBR(document.getElementById("convData").value) || "em breve";
-      const urlSite = window.location.href.split("#")[0];
-
-      const texto = `Convite Oficial: Aniversário de *${nome}* no *O Espetacular Mundo do Macaco*!%0A%0A` +
-        `Data: ${data}%0A` +
-        `Rodízio completo + Personagens vivos + Espetáculos ao vivo.%0A%0A` +
-        `Acesse o Web-App e a rota: ${urlSite}`;
-
-      window.open(`https://wa.me/?text=${texto}`, "_blank");
-    }
-
-    function enviarReserva(e) {
-      e.preventDefault();
-      const nome = document.getElementById("resNome").value.trim();
-      const data = formatarDataBR(document.getElementById("resData").value);
-      const hora = document.getElementById("resHora").value;
-      const setor = document.getElementById("resSetor").value;
-      const adultos = document.getElementById("resAdultos").value;
-      const criancas = document.getElementById("resCriancas").value;
-
-      let msg = `Olá! Gostaria de solicitar uma reserva no *O Espetacular Mundo do Macaco*:%0A%0A` +
-        `Responsável: *${nome}*%0A` +
-        `Data: *${data} às ${hora}*%0A` +
-        `Setor: *${setor}*%0A` +
-        `Grupo: ${adultos} adulto(s) e ${criancas} criança(s)`;
-
-      if (brindeAtual) msg += `%0ACortesia: ${brindeAtual}`;
-      if (passaporteAtual) msg += `%0APassaporte: ${passaporteAtual}`;
-
-      window.open(`https://wa.me/${WHATSAPP_OFICIAL}?text=${msg}`, "_blank");
-    }
-  </script>
+    </div>
+  </div>
+</section>
+
+<footer class="py-10 px-5 text-center text-stone-300 text-sm">
+  <p class="text-white font-semibold mb-1">O Espetacular Mundo do Macaco • São Gonçalo, RJ</p>
+  <p>Protótipo 3D por <span class="text-gold-400 font-bold">RD Digital</span></p>
+</footer>
+
+<button type="button" id="fab" class="b3 glass fixed right-4 z-30 px-4 py-2.5 rounded-full gap-2 text-sm border-gold-400/40 shadow-2xl" style="bottom:calc(1rem + env(safe-area-inset-bottom))"><span id="fabI" aria-hidden="true">🐠</span><span id="fabT">Ver modo Aquário</span></button>
+</main>
+
+<script>
+/* ===== CONFIG (edite aqui) ===== */
+const WPP="5521975234444", NOME="O Espetacular Mundo do Macaco";
+const ABRE=18;                 // abertura (h). Ajuste ao horário real e inclua dias fechados se houver
+const HORAS=["19:00","20:30","21:30"], HORA_PADRAO="20:30";
+const VALIDADE_DIAS=7;
+const PREMIOS=["Foto VIP impressa com o mascote","Sobremesa especial da casa na mesa","Selo duplo no Passaporte","Prioridade no setor escolhido"];
+const PRECOS=[["Ter a Qui","R$ 79,90","Rodízio completo","text-white"],["Sex a Dom","R$ 89,90","Com shows extras","text-gold-400"],["Crianças","Grátis","Até 4 anos","text-aqua-400"]];
+const MASCOTES=[["🦍","Gorila Rei"],["🐠","Tubarão do Aquário"],["🦁","Leão do Palco"],["🦜","Arara da Selva"]];
+/* Para foto real num setor, adicione foto:"img/aquario.webp" (WebP/AVIF) */
+const SETORES={
+ aquario:{curto:"Debaixo do Aquário",tag:"Destaque",cor:"#22D3EE",resumo:"Mesas sob o teto panorâmico com peixes nadando acima do salão.",nome:"Debaixo do Aquário Gigante",bg:["#073B57","#0B5A7A","#041D2B"],emojis:"🐠🦈🐡",badge:"Teto panorâmico com aquário gigante",lot:"● Ideal para fotos",desc:"Jante observando peixes nadando bem acima da sua mesa. Ideal para fotos com as crianças.",tags:["Vista para o aquário","Ponto instagramável","Climatizado"]},
+ palco:{curto:"Frente ao Palco",tag:"Show",cor:"#FACC15",resumo:"Visão privilegiada dos espetáculos e interação com os personagens.",nome:"Frente ao Palco dos Shows",bg:["#4A2508","#783E0E","#1C0E03"],emojis:"🦍🎭✨",badge:"Espetáculos ao vivo e personagens",lot:"● Para curtir o show",desc:"Visão frontal das apresentações musicais e interação com os personagens que passam pelas mesas.",tags:["Frente ao palco","Interação com personagens","Energia total"]},
+ kids:{curto:"Perto do Espaço Kids",tag:"Família",cor:"#34D399",resumo:"Praticidade para acompanhar as crianças com os monitores.",nome:"Perto do Espaço Kids",bg:["#0A3D24","#12613A","#051F12"],emojis:"🧸🎪🎈",badge:"Área monitorada para os pequenos",lot:"● Perto das crianças",desc:"Localização estratégica para os pais comerem tranquilos enquanto acompanham as crianças brincando com monitores.",tags:["Visão do Espaço Kids","Conforto para pais","Cadeirão de bebê"]},
+ floresta:{curto:"Salão Central Floresta",tag:"Grupos",cor:"#D6D3D1",resumo:"Mesas amplas entre os animais gigantes para grupos e aniversários.",nome:"Salão Central (Grupos e Festas)",bg:["#1A3818","#2B5927","#0B1A0A"],emojis:"🌴🦁🎂",badge:"Cenário de floresta e animais gigantes",lot:"● Ideal para aniversários",desc:"Mesas amplas cercadas pela decoração de floresta e animais gigantes, perfeito para reunir família e convidados.",tags:["Mesas para grupos","Cenário de selva","Parabéns animado"]}
+};
+
+/* ===== UTILS ===== */
+const $=id=>document.getElementById(id), $$=s=>document.querySelectorAll(s);
+const REDUCE=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const rid=(n=4)=>{const A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";return[...crypto.getRandomValues(new Uint8Array(n))].map(x=>A[x%A.length]).join("")};
+const track=(ev,p={})=>{try{window.gtag&&gtag("event",ev,p);window.fbq&&fbq("trackCustom",ev,p)}catch{}};
+const dataBR=iso=>iso?iso.split("-").reverse().join("/"):"";
+const hojeISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const abrirWpp=(num,txt)=>{const u=`https://wa.me/${num}?text=${encodeURIComponent(txt)}`,w=window.open(u,"_blank");w?w.opener=null:location.href=u};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-track]");if(t)track(t.dataset.track)});
+$("resData").min=$("convData").min=hojeISO();
+
+let brinde="",passaporte="";
+const K_BAU="macaco_brinde_v7",K_PASS="macaco_passaporte_v7",K_TEMA="macaco_tema";
+const extras=()=>{$("extras").hidden=!(brinde||passaporte);$("exBrinde").textContent=brinde?"Cortesia: "+brinde:"";$("exPass").textContent=passaporte?"Passaporte: "+passaporte:""};
+
+/* ===== SETORES ===== */
+$("setores").innerHTML=Object.entries(SETORES).map(([k,s])=>`<button type="button" class="setor card text-left p-5" data-k="${k}" aria-pressed="false" aria-controls="previewSetorCard"><span class="flex items-center justify-between mb-1.5 gap-2"><span class="font-display font-bold text-lg text-white">${s.curto}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full shrink-0" style="color:${s.cor};background:${s.cor}26">${s.tag}</span></span><span class="block text-sm text-stone-300 leading-relaxed">${s.resumo}</span></button>`).join("");
+$("resSetor").innerHTML=Object.entries(SETORES).map(([k,s])=>`<option value="${k}">${s.nome}</option>`).join("");
+function setSetor(k){
+ const s=SETORES[k];
+ $$(".setor").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ $("resSetor").value=k;
+ $("pvBg").style.background=`linear-gradient(180deg,${s.bg.join(",")})`;
+ $("pvArte").innerHTML=(s.foto?`<img src="${s.foto}" alt="${s.nome}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-70">`:"")+`<div class="relative text-6xl mb-2">${s.emojis}</div><span class="relative inline-block px-4 py-1 rounded-full bg-black/45 border border-white/20 text-xs font-bold" style="color:${s.cor}">${s.badge}</span>`;
+ $("pvLot").textContent=s.lot;$("pvTitulo").textContent=s.nome;$("pvDesc").textContent=s.desc;
+ $("pvTags").innerHTML=s.tags.map(t=>`<li class="px-2.5 py-1 rounded-md bg-white/10 text-xs font-semibold text-stone-200">✓ ${t}</li>`).join("");
+}
+$("setores").addEventListener("click",e=>{const b=e.target.closest(".setor");if(b){setSetor(b.dataset.k);track("ver_setor",{setor:b.dataset.k})}});
+$("resSetor").addEventListener("change",e=>setSetor(e.target.value));
+setSetor("aquario");
+
+/* ===== HORÁRIOS ===== */
+let hora=HORA_PADRAO;
+$("horas").innerHTML=HORAS.map(h=>`<button type="button" class="hora b3 glass py-3 text-sm" data-h="${h}" aria-pressed="${h===hora}">${h}</button>`).join("");
+$("horas").addEventListener("click",e=>{const b=e.target.closest(".hora");if(!b)return;hora=b.dataset.h;$$(".hora").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+
+/* ===== PREÇOS ===== */
+$("precos").innerHTML=PRECOS.map(p=>`<div class="bg-black/40 border border-white/10 rounded-2xl p-3"><span class="block text-xs text-stone-300">${p[0]}</span><strong class="font-display text-lg ${p[3]}">${p[1]}</strong><span class="block text-xs text-stone-300">${p[2]}</span></div>`).join("");
+
+/* ===== PASSAPORTE ===== */
+const mTit=i=>`${MASCOTES[i][0]} ${MASCOTES[i][1]} — Edição #0${i+1}`;
+$("kidMascote").innerHTML=MASCOTES.map((m,i)=>`<option value="${i}">${mTit(i)}</option>`).join("");
+$("slots").innerHTML=MASCOTES.map((m,i)=>`<button type="button" class="slot p-2 rounded-xl bg-white/5 border border-white/10 text-stone-200 text-xl transition" data-i="${i}" aria-pressed="false" aria-label="${m[1]}">${m[0]}<span class="block text-xs mt-0.5">#0${i+1}</span></button>`).join("");
+function pvMascote(){
+ const i=+$("kidMascote").value||0;
+ $("pAvatar").textContent=MASCOTES[i][0];$("pMasc").textContent=mTit(i);
+ $("pNome").textContent=$("kidNome").value.trim()||"Nome da Criança";
+ $$(".slot").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
+}
+$("kidNome").addEventListener("input",pvMascote);
+$("kidMascote").addEventListener("change",pvMascote);
+$("slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(b){$("kidMascote").value=b.dataset.i;pvMascote()}});
+const setPass=d=>{passaporte=`${d.nome} (${d.codigo}) • ${mTit(d.i)}`;extras()};
+$("passForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const prev=store.get(K_PASS),d={nome:$("kidNome").value.trim(),i:+$("kidMascote").value||0,codigo:prev?.codigo||"#COL-"+rid()};
+ store.set(K_PASS,d);$("pCod").textContent=d.codigo;pvMascote();setPass(d);track("vincular_passaporte");
+ $("passOk").hidden=false;setTimeout(()=>$("passOk").hidden=true,4000);
+});
+{const d=store.get(K_PASS);if(d){$("kidNome").value=d.nome;$("kidMascote").value=d.i;$("pCod").textContent=d.codigo;setPass(d)}}
+pvMascote();
+
+/* ===== BAÚ ===== */
+function mostrarBrinde(b){
+ const val=new Date(b.exp).toLocaleDateString("pt-BR");
+ $("bPremio").textContent=b.premio;$("bCod").textContent=b.codigo;$("bVal").textContent="Válido até "+val+".";
+ $("bauFechado").hidden=true;$("bauAberto").hidden=false;
+ brinde=`${b.premio} (${b.codigo}) — válido até ${val}`;extras();
+}
+function confete(){
+ if(REDUCE)return;
+ const c=["#FDE047","#34D399","#22D3EE","#F472B6","#fff"];
+ for(let i=0;i<28;i++){const e=document.createElement("i");e.className="conf";e.style.cssText=`left:${Math.random()*100}%;background:${c[i%5]};--dx:${(Math.random()-.5)*160}px;animation-duration:${1.1+Math.random()*.8}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+}
+$("bauBtn").addEventListener("click",()=>{
+ track("abrir_bau");
+ const fim=()=>{const b={premio:PREMIOS[Math.floor(Math.random()*PREMIOS.length)],codigo:"#MACACO-"+rid(),exp:Date.now()+VALIDADE_DIAS*864e5};store.set(K_BAU,b);mostrarBrinde(b);confete()};
+ if(REDUCE)return fim();
+ $("bauBtn").disabled=true;$("bauIco").classList.add("abre");setTimeout(fim,650);
+});
+{const b=store.get(K_BAU);if(b&&b.exp>Date.now())mostrarBrinde(b)}
+
+/* ===== RESERVA E CONVITE ===== */
+$("resForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const s=SETORES[$("resSetor").value],ad=+$("resAdultos").value,cr=+$("resCriancas").value;
+ const l=[`Olá! Gostaria de solicitar uma reserva no *${NOME}*:`,"",`Responsável: *${$("resNome").value.trim()}*`,`Data: *${dataBR($("resData").value)} às ${hora}*`,`Setor: *${s.nome}*`,`Grupo: ${ad} adulto(s) e ${cr} criança(s)`];
+ if(brinde)l.push(`Cortesia: ${brinde}`);
+ if(passaporte)l.push(`Passaporte: ${passaporte}`);
+ track("reservar",{setor:$("resSetor").value,pessoas:ad+cr});
+ abrirWpp(WPP,l.join("\n"));
+});
+$("convBtn").addEventListener("click",async()=>{
+ const nome=$("convNome").value.trim()||"meu aniversário",data=dataBR($("convData").value)||"em breve",url=location.href.split("#")[0];
+ const txt=`Convite: aniversário de *${nome}* no *${NOME}*!\n\nData: ${data}\nRodízio completo + personagens + espetáculos ao vivo.\n\nVeja o site e a rota: ${url}`;
+ track("compartilhar_convite");
+ if(navigator.share){try{await navigator.share({text:txt});return}catch(err){if(err.name==="AbortError")return}}
+ abrirWpp("",txt);
+});
+
+/* ===== TEMA ===== */
+function setTema(modo){
+ const aq=modo==="aquario";
+ const go=()=>{
+  document.body.classList.toggle("tema-aquario",aq);
+  $("tFl").setAttribute("aria-pressed",!aq);$("tAq").setAttribute("aria-pressed",aq);
+  $("emblema").textContent=aq?"🐠":"🦍";
+  $("sub").textContent=aq?"Modo Aquário: jante sob o teto panorâmico cheio de vida marinha.":"Rodízio completo, espetáculos ao vivo na floresta e o aquário gigante no teto.";
+  $("fabI").textContent=aq?"🌴":"🐠";$("fabT").textContent=aq?"Ver modo Selva":"Ver modo Aquário";
+  document.querySelector("meta[name=theme-color]").content=aq?"#041F30":"#061C11";
+ };
+ store.set(K_TEMA,modo);
+ document.startViewTransition&&!REDUCE?document.startViewTransition(go):go();
+}
+$("tFl").addEventListener("click",()=>setTema("floresta"));
+$("tAq").addEventListener("click",()=>setTema("aquario"));
+$("fab").addEventListener("click",()=>setTema(document.body.classList.contains("tema-aquario")?"floresta":"aquario"));
+if(store.get(K_TEMA)==="aquario")setTema("aquario");
+
+/* ===== STATUS (horário real) ===== */
+function status(){
+ const d=new Date(),aberto=d.getHours()>=ABRE;
+ $("stDot").className="w-2 h-2 rounded-full "+(aberto?"bg-emerald-400 animate-pulse":"bg-yellow-400");
+ $("stTxt").textContent=aberto?"Aberto agora • Shows":`Abre hoje às ${String(ABRE).padStart(2,"0")}:00`;
+}
+status();setInterval(status,6e4);
+
+/* ===== EFEITOS (leves) ===== */
+if(!REDUCE){
+ const pts=$("pts");
+ for(let i=0;i<12;i++){const p=document.createElement("i"),s=Math.random()*4+2;p.className="pt";p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;pts.append(p)}
+ const lf=$("leafFront"),lb=$("leafBack");let tick=false;
+ addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;lf.style.transform=`translate3d(0,${y*-.18}px,0)`;lb.style.transform=`translate3d(0,${y*-.07}px,0)`;tick=false})},{passive:true});
+ if(matchMedia("(hover:hover)").matches)$$(".tilt").forEach(c=>{let r;
+  c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`})});
+  c.addEventListener("pointerleave",()=>{cancelAnimationFrame(r);c.style.transform=""});
+ });
+}
+document.addEventListener("visibilitychange",()=>document.body.classList.toggle("paused",document.hidden));
+</script>
 </body>
-</html>
+</html
