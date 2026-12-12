@@ -47,7 +47,7 @@
       --sky-bot: #030D08;
       --ray-color: rgba(250, 204, 21, 0.13);
       --particle-color: #FDE047;
-      --card-bg: rgba(10, 32, 20, 0.62);
+      --card-bg: rgba(10, 32, 20, 0.65);
       --card-border: rgba(250, 204, 21, 0.25);
     }
     body.tema-aquario {
@@ -56,7 +56,7 @@
       --sky-bot: #020E17;
       --ray-color: rgba(34, 211, 238, 0.16);
       --particle-color: #67E8F9;
-      --card-bg: rgba(6, 32, 48, 0.64);
+      --card-bg: rgba(6, 32, 48, 0.68);
       --card-border: rgba(34, 211, 238, 0.30);
     }
 
@@ -67,7 +67,6 @@
       overflow-x: hidden;
     }
 
-    /* Feixes de Luz Volumétrica 3D (God Rays) */
     .sun-rays {
       position: fixed;
       inset: -20% -20% auto -20%;
@@ -84,7 +83,6 @@
       100% { transform: rotate(3deg) scale(1.06); opacity: 1; }
     }
 
-    /* Folhagens em Camadas Parallax */
     .leaf-layer-back {
       position: fixed;
       top: 0;
@@ -106,7 +104,6 @@
       transition: transform 0.15s ease-out;
     }
 
-    /* Partículas Flutuantes (Vagalumes / Bolhas) */
     .particle {
       position: fixed;
       border-radius: 9999px;
@@ -123,7 +120,14 @@
       100% { transform: translateY(-10vh) scale(1.15); opacity: 0; }
     }
 
-    /* Cartão Vidro 3D com Profundidade */
+    @keyframes swimSlow {
+      0%, 100% { transform: translateX(-8px) translateY(0px); }
+      50% { transform: translateX(10px) translateY(-5px); }
+    }
+    .animate-swim {
+      animation: swimSlow 4.5s ease-in-out infinite;
+    }
+
     .card-3d {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -136,7 +140,6 @@
       transition: transform 0.25s ease, border-color 0.3s ease;
     }
 
-    /* Botão Tátil 3D Moderno (Pushable) */
     .btn-3d-gold {
       background: linear-gradient(180deg, #FDE047 0%, #FACC15 60%, #EAB308 100%);
       color: #04120B;
@@ -185,7 +188,8 @@
 
     .setor-ativo {
       border-color: #FACC15 !important;
-      background: linear-gradient(160deg, rgba(250, 204, 21, 0.16) 0%, rgba(10, 32, 20, 0.85) 100%) !important;
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.18) 0%, rgba(10, 32, 20, 0.90) 100%) !important;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
     }
     .hora-ativa {
       background: linear-gradient(180deg, #FDE047 0%, #EAB308 100%) !important;
@@ -201,7 +205,6 @@
   <!-- CAMADAS DE CENÁRIO 3D NO FUNDO -->
   <div class="sun-rays"></div>
 
-  <!-- Camada Traseira de Folhagens (Desfocada para Profundidade 3D) -->
   <div id="leafBack" class="leaf-layer-back">
     <svg viewBox="0 0 1440 260" fill="none" class="w-full h-44 sm:h-60 object-cover">
       <path d="M-40,0 C120,160 280,190 420,90 C520,190 710,210 860,110 C1020,210 1240,180 1480,40 L1480,0 Z" fill="#0B3B22"/>
@@ -210,21 +213,17 @@
     </svg>
   </div>
 
-  <!-- Camada Frontal de Folhas Tropicais nos Cantos (Primeiro Plano 3D) -->
   <div id="leafFront" class="leaf-layer-front flex justify-between">
-    <!-- Folha Superior Esquerda -->
     <svg class="w-36 sm:w-56 h-auto text-[#092918]" viewBox="0 0 220 180" fill="currentColor">
       <path d="M0,0 L210,0 C175,38 140,42 115,28 C135,62 115,92 85,95 C105,122 80,152 45,148 C52,168 25,180 0,175 Z"/>
       <path d="M0,0 C65,45 110,95 145,155" stroke="#185E39" stroke-width="3" fill="none" opacity="0.6"/>
     </svg>
-    <!-- Folha Superior Direita -->
     <svg class="w-36 sm:w-56 h-auto text-[#092918] transform scale-x-[-1]" viewBox="0 0 220 180" fill="currentColor">
       <path d="M0,0 L210,0 C175,38 140,42 115,28 C135,62 115,92 85,95 C105,122 80,152 45,148 C52,168 25,180 0,175 Z"/>
       <path d="M0,0 C65,45 110,95 145,155" stroke="#185E39" stroke-width="3" fill="none" opacity="0.6"/>
     </svg>
   </div>
 
-  <!-- Container das Partículas Luminosas (Vagalumes / Bolhas) -->
   <div id="particlesContainer"></div>
 
   <!-- CONTEÚDO PRINCIPAL -->
@@ -238,7 +237,6 @@
     <!-- 1. PRIMEIRA DOBRA IMERSIVA -->
     <section class="pt-6 pb-10 px-5 max-w-lg mx-auto">
 
-      <!-- Barra Superior: Status + Switch Selva/Aquário -->
       <div class="flex items-center justify-between mb-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 border border-white/10 text-xs text-stone-200 font-medium backdrop-blur-md">
           <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -257,7 +255,6 @@
         </div>
       </div>
 
-      <!-- Emblema 3D Flutuante + Título -->
       <div class="text-center flex flex-col items-center mb-8">
         <div class="tilt-card w-24 h-24 rounded-3xl card-3d flex items-center justify-center text-5xl mb-4 relative">
           <span id="emblemaEmoji" class="drop-shadow-[0_8px_12px_rgba(0,0,0,0.6)]">🦍</span>
@@ -279,7 +276,6 @@
         </p>
       </div>
 
-      <!-- Botões Táteis 3D Principais -->
       <div class="space-y-3.5 mb-8">
         <a href="#reserva"
           class="btn-3d-gold w-full font-modern font-extrabold text-base py-4 rounded-2xl flex items-center justify-center gap-2">
@@ -296,7 +292,6 @@
         </a>
       </div>
 
-      <!-- Dock 3D Translúcido de 4 Atalhos -->
       <div class="tilt-card card-3d rounded-3xl p-3">
         <div class="grid grid-cols-4 gap-2 text-center">
 
@@ -368,17 +363,18 @@
       </div>
     </section>
 
-    <!-- 3. SETORES DA SELVA -->
+    <!-- 3. SETORES DA SELVA + PAINEL DEMONSTRATIVO INTERATIVO -->
     <section id="mapa-selva" class="py-8 px-5 max-w-3xl mx-auto">
       <div class="mb-5">
         <span class="text-[11px] font-modern font-bold uppercase tracking-[0.22em] text-gold-400 block">Mapa Imersivo</span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-          Onde você prefere sentar?
+          Toque para explorar os setores do salão
         </h2>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-3.5">
-        <button type="button" onclick="selecionarSetor('Debaixo do Aquário Gigante', this)"
+      <!-- Grade dos 4 Botões de Setor -->
+      <div class="grid sm:grid-cols-2 gap-3.5 mb-5">
+        <button type="button" onclick="selecionarSetor('aquario', this)"
           class="setor-btn setor-ativo card-3d text-left p-5 rounded-2xl border border-white/15">
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-display font-bold text-lg text-white">Debaixo do Aquário</span>
@@ -387,7 +383,7 @@
           <p class="text-xs text-stone-300 leading-relaxed">Mesas sob o teto panorâmico com peixes nadando acima do salão.</p>
         </button>
 
-        <button type="button" onclick="selecionarSetor('Frente ao Palco dos Shows', this)"
+        <button type="button" onclick="selecionarSetor('palco', this)"
           class="setor-btn card-3d text-left p-5 rounded-2xl border border-white/15">
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-display font-bold text-lg text-white">Frente ao Palco</span>
@@ -396,7 +392,7 @@
           <p class="text-xs text-stone-300 leading-relaxed">Visão privilegiada dos espetáculos e interação com os personagens.</p>
         </button>
 
-        <button type="button" onclick="selecionarSetor('Perto do Espaço Kids', this)"
+        <button type="button" onclick="selecionarSetor('kids', this)"
           class="setor-btn card-3d text-left p-5 rounded-2xl border border-white/15">
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-display font-bold text-lg text-white">Perto do Espaço Kids</span>
@@ -405,7 +401,7 @@
           <p class="text-xs text-stone-300 leading-relaxed">Praticidade para acompanhar as crianças com os monitores.</p>
         </button>
 
-        <button type="button" onclick="selecionarSetor('Salão Central (Grupos & Festas)', this)"
+        <button type="button" onclick="selecionarSetor('floresta', this)"
           class="setor-btn card-3d text-left p-5 rounded-2xl border border-white/15">
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-display font-bold text-lg text-white">Salão Central Floresta</span>
@@ -413,6 +409,52 @@
           </div>
           <p class="text-xs text-stone-300 leading-relaxed">Mesas amplas entre os animais gigantes para grupos e aniversários.</p>
         </button>
+      </div>
+
+      <!-- PAINEL DEMONSTRATIVO DO SETOR SELECIONADO (Muda ao clicar!) -->
+      <div id="previewSetorCard" class="card-3d rounded-3xl overflow-hidden border-2 border-gold-400/50 transition-all duration-300">
+        <!-- Cenário Visual Ilustrado (Placeholder Demonstrativo para Foto Real) -->
+        <div id="previewCenarioBg" class="relative h-52 sm:h-60 w-full bg-gradient-to-b from-[#073B57] via-[#0B5A7A] to-[#041D2B] flex flex-col items-center justify-center p-4 overflow-hidden">
+          <!-- Selo Demonstrativo -->
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-bold text-stone-200">
+            📸 Prévia Demonstrativa • Espaço para Foto Real do Setor
+          </span>
+
+          <!-- Lotação Simulada -->
+          <span id="previewLotacao" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300">
+            ● Disponível hoje
+          </span>
+
+          <!-- Cena Ilustrada Dinâmica -->
+          <div id="previewCenaArte" class="text-center animate-swim mt-4">
+            <div class="text-5xl sm:text-6xl mb-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">🐠🦈🐡</div>
+            <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold text-aqua-400">
+              Teto Panorâmico com Aquário Gigante
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalhes do Setor + Botão de Ação -->
+        <div class="p-5 sm:p-6 bg-black/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400 block">Setor Selecionado</span>
+            <h3 id="previewSetorTitulo" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+              Debaixo do Aquário Gigante
+            </h3>
+            <p id="previewSetorDesc" class="text-xs text-stone-300 mt-1 max-w-md leading-relaxed">
+              Experiência única no Rio de Janeiro: jante observando peixes nadando bem acima da sua mesa. Ideal para fotos incríveis com as crianças.
+            </p>
+            <div id="previewSetorTags" class="flex flex-wrap gap-1.5 mt-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-stone-200">✓ Vista para o Aquário</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-stone-200">✓ Ponto Instagramável</span>
+            </div>
+          </div>
+
+          <a href="#reserva"
+            class="btn-3d-gold shrink-0 px-6 py-3.5 rounded-2xl font-display font-bold text-sm text-center">
+            Reservar neste Setor →
+          </a>
+        </div>
       </div>
     </section>
 
@@ -580,7 +622,76 @@
     let brindeAtual = "";
     let passaporteAtual = "";
 
-    // Gera Partículas Luminosas 3D (Vagalumes / Bolhas)
+    // Dados Demonstrativos dos 4 Setores (para visualização imediata antes das fotos reais)
+    const SETORES_INFO = {
+      aquario: {
+        nome: "Debaixo do Aquário Gigante",
+        bg: "from-[#073B57] via-[#0B5A7A] to-[#041D2B]",
+        emojis: "🐠🦈🐡",
+        badge: "Teto Panorâmico com Aquário Gigante",
+        badgeCor: "text-aqua-400",
+        lotacao: "● Alta procura hoje",
+        desc: "Experiência única no Rio de Janeiro: jante observando peixes nadando bem acima da sua mesa. Ideal para fotos incríveis com as crianças.",
+        tags: ["✓ Vista para o Aquário", "✓ Ponto Instagramável", "✓ Climatizado"]
+      },
+      palco: {
+        nome: "Frente ao Palco dos Shows",
+        bg: "from-[#4A2508] via-[#783E0E] to-[#1C0E03]",
+        emojis: "🦍🎭✨",
+        badge: "Espetáculos ao Vivo & Personagens",
+        badgeCor: "text-gold-300",
+        lotacao: "● Últimas mesas VIP",
+        desc: "Visão frontal das apresentações musicais e interação máxima com os personagens vivos passando pelas mesas.",
+        tags: ["✓ Frente ao Palco", "✓ Interação com Personagens", "✓ Energia Total"]
+      },
+      kids: {
+        nome: "Perto do Espaço Kids",
+        bg: "from-[#0A3D24] via-[#12613A] to-[#051F12]",
+        emojis: "🧸🎪🎈",
+        badge: "Área Monitorada para os Pequenos",
+        badgeCor: "text-emerald-300",
+        lotacao: "● Disponível hoje",
+        desc: "Localização estratégica para os pais saborearem o rodízio tranquilos enquanto acompanham as crianças brincando com monitores.",
+        tags: ["✓ Visão do Espaço Kids", "✓ Conforto para Pais", "✓ Cadeirão Bebê"]
+      },
+      floresta: {
+        nome: "Salão Central (Grupos & Festas)",
+        bg: "from-[#1A3818] via-[#2B5927] to-[#0B1A0A]",
+        emojis: "🌴🦁🎂",
+        badge: "Cenário Floresta & Animais Gigantes",
+        badgeCor: "text-amber-300",
+        lotacao: "● Ideal para Aniversários",
+        desc: "Mesas amplas cercadas pela decoração de floresta e animais em tamanho gigante — perfeito para reunir família e convidados.",
+        tags: ["✓ Mesas para Grupos", "✓ Cenário de Selva", "✓ Parabéns Animado"]
+      }
+    };
+
+    function selecionarSetor(chave, btn) {
+      document.querySelectorAll(".setor-btn").forEach(b => b.classList.remove("setor-ativo"));
+      btn.classList.add("setor-ativo");
+
+      const info = SETORES_INFO[chave];
+      document.getElementById("resSetor").value = info.nome;
+      document.getElementById("previewSetorTitulo").textContent = info.nome;
+      document.getElementById("previewSetorDesc").textContent = info.desc;
+      document.getElementById("previewLotacao").textContent = info.lotacao;
+
+      const bgDiv = document.getElementById("previewCenarioBg");
+      bgDiv.className = `relative h-52 sm:h-60 w-full bg-gradient-to-b ${info.bg} flex flex-col items-center justify-center p-4 overflow-hidden transition-all duration-500`;
+
+      document.getElementById("previewCenaArte").innerHTML = `
+        <div class="text-5xl sm:text-6xl mb-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">${info.emojis}</div>
+        <div class="inline-block px-4 py-1 rounded-full bg-black/35 border border-white/20 text-[11px] font-bold ${info.badgeCor}">
+          ${info.badge}
+        </div>
+      `;
+
+      document.getElementById("previewSetorTags").innerHTML = info.tags
+        .map(t => `<span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-stone-200">${t}</span>`)
+        .join("");
+    }
+
+    // Gera Partículas Luminosas 3D
     (function criarParticulas() {
       const container = document.getElementById("particlesContainer");
       for (let i = 0; i < 18; i++) {
@@ -596,7 +707,6 @@
       }
     })();
 
-    // Efeito Parallax 3D nas Folhagens conforme rola a página
     window.addEventListener("scroll", () => {
       const y = window.scrollY;
       const front = document.getElementById("leafFront");
@@ -605,7 +715,6 @@
       if (back) back.style.transform = `translateY(${y * -0.07}px)`;
     }, { passive: true });
 
-    // Inclinação 3D Interativa nos Cartões ao tocar/mover
     document.querySelectorAll(".tilt-card").forEach(card => {
       card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -670,12 +779,6 @@
 
       brindeAtual = `${sorteado} (${codigo})`;
       atualizarResumoExtras();
-    }
-
-    function selecionarSetor(nomeSetor, btn) {
-      document.querySelectorAll(".setor-btn").forEach(b => b.classList.remove("setor-ativo"));
-      btn.classList.add("setor-ativo");
-      document.getElementById("resSetor").value = nomeSetor;
     }
 
     function selecionarHora(horaTexto, btn) {
